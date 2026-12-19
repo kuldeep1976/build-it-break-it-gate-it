@@ -1,0 +1,26 @@
+# Least-privilege CI: tests the companion code and builds the book. No secrets are used.
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest
+      - run: cd code && python -m pytest -q
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: sudo apt-get update && sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra fonts-dejavu
+      - run: make pdf
+      - uses: actions/upload-artifact@v4
+        with: {name: practical-aidlc-pdf, path: dist/practical-aidlc.pdf}
