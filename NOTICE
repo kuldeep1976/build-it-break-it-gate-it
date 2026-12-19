@@ -3,3 +3,6 @@ Copyright 2026 KT and the Practical AIDLC contributors
 
 This product (book text, figures and companion code) is licensed under the Apache License, Version 2.0.
 All examples use synthetic data only (CVE-2099-* identifiers, AST-* assets, fictional organisations).
+
+The fonts in book/fonts/ are third-party works under their own licences (SIL Open Font License 1.1 for
+Crimson Text and Fira Sans; the DejaVu fonts licence). They are not covered by the Apache License.

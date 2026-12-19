@@ -23,7 +23,8 @@ Privacy reviews often stop at "we will minimise data". In the lab, the version-1
 ```python
 p = minimise.derive({"cve_id": ..., "cvss": 9.8, "asset_id": "AST-999"}, register={})
 # unregistered asset -> asset_tier "critical"
-minimise.outbound({**p, "description": "see pay-core-01.corp.internal"})   # raises Blocked
+# raises Blocked
+minimise.outbound({**p, "description": "see pay-core-01.corp.internal"})
 ```
 
 ## Security, privacy and governance

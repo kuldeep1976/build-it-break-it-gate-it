@@ -6,12 +6,7 @@ keywords: [AI SDLC, AI security, agents, MCP, RAG, threat modelling, evaluation]
 documentclass: book
 classoption: [oneside, 11pt]
 papersize: a4
-geometry: [margin=2.5cm]
-mainfont: DejaVu Serif
-sansfont: DejaVu Sans
-monofont: DejaVu Sans Mono
-monofontoptions: [Scale=0.82]
-linestretch: 1.15
+geometry: [top=2.8cm, bottom=2.6cm, inner=2.6cm, outer=2.4cm, headsep=0.8cm]
 toc: true
 toc-depth: 0
 numbersections: true
@@ -20,27 +15,4 @@ top-level-division: chapter
 colorlinks: true
 linkcolor: "black"
 urlcolor: "blue"
-header-includes:
-  - \usepackage{fancyhdr}
-  - \pagestyle{fancy}
-  - \fancyhf{}
-  - \fancyhead[L]{\small\nouppercase{\leftmark}}
-  - \fancyhead[R]{\small Practical AIDLC}
-  - \fancyfoot[C]{\thepage}
-  - \renewcommand{\headrulewidth}{0.4pt}
-  - \usepackage{titlesec}
-  - \titleformat{\chapter}[display]{\normalfont\bfseries\huge\raggedright}{\large\MakeUppercase{\chaptertitlename}\ \thechapter}{8pt}{}
-  - \titlespacing*{\chapter}{0pt}{-10pt}{24pt}
-  - \usepackage{etoolbox}
-  - \AtBeginEnvironment{longtable}{\small}
-  - \AtBeginEnvironment{Shaded}{\small}
-  - \setlength{\emergencystretch}{3em}
-  - \usepackage{tocloft}
-  - \setlength{\cftchapnumwidth}{2.4em}
-  - \setlength{\cftpartnumwidth}{2.4em}
-  - \usepackage{fvextra}
-  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
-  - \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
-  - \usepackage{needspace}
-  - \pretocmd{\section}{\needspace{6\baselineskip}}{}{}
 ---

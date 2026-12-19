@@ -36,7 +36,8 @@ The lab used PostgreSQL with pgvector and row-level security, so the floors live
 
 ```python
 got = e.retrieve("phishing", "emp-1", "employee")
-retrieval.citations_valid(["pub", "mgr"], got)      # False: "mgr" was never retrieved for this user
+# False: "mgr" was never retrieved for this user
+retrieval.citations_valid(["pub", "mgr"], got)
 ```
 
 ## Security, privacy and governance

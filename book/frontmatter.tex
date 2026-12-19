@@ -1,30 +1,72 @@
+% ================= FRONT COVER (original vector artwork: the ten-phase lifecycle ring) =================
 \begin{titlepage}
-\centering
-\vspace*{3cm}
-{\rule{\textwidth}{1.2pt}\par}
-\vspace{1.2cm}
-{\fontsize{40}{46}\selectfont\bfseries Practical AIDLC\par}
-\vspace{0.8cm}
-{\Large Building Secure, Evidence-Driven AI Systems\\[0.2em] Across the Software Lifecycle\par}
-\vspace{1.2cm}
-{\rule{\textwidth}{1.2pt}\par}
-\vspace{1.5cm}
-{\large Intake $\cdot$ Architecture $\cdot$ Data $\cdot$ Evaluation $\cdot$ Threat Modelling\\[0.2em]
-Release $\cdot$ Operations $\cdot$ Agents $\cdot$ MCP $\cdot$ RAG\par}
-\vfill
-{\Large KT\par}
-\vspace{0.5cm}
-{\normalsize Edition 1.0 \textbullet{} December 2026\par}
-\vspace{0.3cm}
-{\small Open source under the Apache License 2.0\par}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=navy2,bottom color=navy,middle color=navy!92!teal] (current page.north west) rectangle (current page.south east);
+  % dot grid
+  \foreach \x in {0,...,22}{\foreach \y in {0,...,32}{
+    \fill[white,opacity=0.05] ($(current page.south west)+(\x*1cm+0.5cm,\y*1cm+0.5cm)$) circle (0.6pt);}}
+  % lifecycle ring
+  \coordinate (C) at ($(current page.center)+(2.6cm,-3.2cm)$);
+  \foreach \r/\o in {7.6/0.04,6.4/0.07,5.2/0.10}{\draw[white,opacity=\o,line width=1.2pt] (C) circle (\r cm);}
+  \draw[teal,opacity=0.55,line width=2.2pt] (C) circle (4cm);
+  \foreach \i [count=\n] in {0,...,9}{
+    \pgfmathsetmacro{\a}{90-\i*36}
+    \draw[white,opacity=0.10,line width=0.6pt] (C) -- ($(C)+(\a:7.6cm)$);
+    \fill[navy] ($(C)+(\a:4cm)$) circle (0.62cm);
+    \draw[teal,line width=1.6pt] ($(C)+(\a:4cm)$) circle (0.62cm);
+    \node[white,font=\sffamily\bfseries\small] at ($(C)+(\a:4cm)$) {P\n};
+  }
+  % evidence arcs: each phase hands a record to the next
+  \foreach \i in {0,...,9}{
+    \pgfmathsetmacro{\a}{90-\i*36-8}\pgfmathsetmacro{\b}{90-\i*36-28}
+    \draw[amber,line width=1.4pt,-{stealth}] ($(C)+(\a:4.95cm)$) arc (\a:\b:4.95cm);}
+  % centre: shield with a check gate
+  \begin{scope}[shift={(C)},scale=1.25]
+    \fill[teal!90!black,opacity=0.95] (0,1.35) .. controls (0.75,1.15) and (1.05,1.1) .. (1.1,1.0)
+      -- (1.1,0.1) .. controls (1.05,-0.75) and (0.5,-1.15) .. (0,-1.4)
+      .. controls (-0.5,-1.15) and (-1.05,-0.75) .. (-1.1,0.1) -- (-1.1,1.0)
+      .. controls (-1.05,1.1) and (-0.75,1.15) .. (0,1.35) -- cycle;
+    \draw[white,line width=3pt,line cap=round,line join=round] (-0.5,0.0) -- (-0.12,-0.42) -- (0.55,0.45);
+  \end{scope}
+  % title block
+  \node[anchor=north west,text width=15cm,align=left] at ($(current page.north west)+(2cm,-2.4cm)$) {%
+    {\color{teal}\sffamily\bfseries\large A FIELD GUIDE FOR SECURITY LEADERS AND ENGINEERS}\\[14pt]
+    {\color{white}\displayfont\fontsize{60}{62}\selectfont Practical\\[4pt] AIDLC}\\[16pt]
+    {\color{teal}\rule{5cm}{3pt}}\\[14pt]
+    {\color{white}\lightfont\fontsize{17}{22}\selectfont Building Secure, Evidence-Driven AI Systems\\ Across the Software Lifecycle}};
+  \node[anchor=south west,text width=12cm,align=left] at ($(current page.south west)+(2cm,2.2cm)$) {%
+    {\color{white}\sffamily\bfseries\LARGE KT}\\[6pt]
+    {\color{white!75!navy}\sffamily\small Agents $\cdot$ MCP $\cdot$ RAG $\cdot$ Threat Modelling $\cdot$ Evaluation $\cdot$ Release Gates}};
+  \node[anchor=south east,align=right] at ($(current page.south east)+(-1.6cm,2.2cm)$) {%
+    {\color{amber}\sffamily\bfseries\small EDITION 1.0}\\[3pt]{\color{white!70!navy}\sffamily\scriptsize Open source $\cdot$ Apache 2.0}};
+\end{tikzpicture}
 \end{titlepage}
 
-\thispagestyle{empty}
-\vspace*{\fill}
-\noindent\textbf{Practical AIDLC} --- Building Secure, Evidence-Driven AI Systems Across the Software Lifecycle
+% ================= INNER TITLE PAGE =================
+\newpage\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+  \fill[teal] ([yshift=-0.9cm]current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+\end{tikzpicture}
+\vspace*{4cm}
+\begin{flushleft}
+{\color{teal}\sffamily\bfseries\large A FIELD GUIDE FOR SECURITY LEADERS AND ENGINEERS}\\[18pt]
+{\color{navy}\displayfont\fontsize{46}{50}\selectfont Practical AIDLC}\\[14pt]
+{\color{teal}\rule{4cm}{2.5pt}}\\[14pt]
+{\color{navy}\lightfont\fontsize{17}{22}\selectfont Building Secure, Evidence-Driven AI Systems\\ Across the Software Lifecycle}\\[3.5cm]
+{\color{navy}\sffamily\bfseries\Large KT}\\[6pt]
+{\color{inksoft}\sffamily Edition 1.0 \textbullet{} December 2026}
+\end{flushleft}
+\vfill
+{\color{inksoft}\sffamily\small Open source under the Apache License 2.0}
 
-\medskip
-\noindent Edition 1.0, December 2026.
+% ================= COPYRIGHT PAGE =================
+\newpage\thispagestyle{empty}
+\vspace*{\fill}
+{\small
+\noindent{\sffamily\bfseries\color{navy} Practical AIDLC} --- Building Secure, Evidence-Driven AI Systems Across the Software Lifecycle\\
+Edition 1.0, December 2026.
 
 \medskip
 \noindent Copyright \copyright{} 2026 KT and the Practical AIDLC contributors.
@@ -42,5 +84,7 @@ organisations). Framework, standard and regulatory references were checked again
 the time of writing; verify current versions before relying on them.
 
 \medskip
-\noindent Companion code: the \texttt{code/} folder of the book's repository (Python 3.11+, tested with pytest).
+\noindent Cover and interior design: original vector artwork, typeset with XeLaTeX in Crimson Text, Fira Sans and
+DejaVu Sans Mono. Companion code: the \texttt{code/} folder of the book's repository (Python 3.11+).
+}
 \newpage

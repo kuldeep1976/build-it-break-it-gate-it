@@ -11,9 +11,25 @@ Most AI incidents in security tooling are not model failures. They are architect
 ## Core concept: the LLM proposes, policy disposes
 
 ```
-untrusted text ──► spotlight (nonce tags) ──► model ──► strict schema ──► policy floor ──► decision ──► audit
-                                                  │              │               │
-                                                  └─ any failure ┴── fail closed ┘ (route to a human at P1)
+ untrusted text
+      |
+      v
+ spotlight (per-call nonce tags)
+      |
+      v
+ model ------------------------------+
+      |                              |  any failure
+      v                              |  (timeout, bad JSON,
+ strict output schema ---------------+   unknown value)
+      |                              |
+      v                              v
+ policy floor (facts only)      fail closed: route to a human at P1
+      |                              |
+      v                              |
+ decision <--------------------------+
+      |
+      v
+ hash-chained audit (records source: model | policy_floor | fail_closed)
 ```
 
 Five controls, each with a reason:
@@ -34,14 +50,16 @@ The floor is the most important idea. In the vulnerability-triage example, a CVS
 
 ```python
 def policy_floor(f: Finding) -> str:
-    tier = f.asset_tier if f.asset_tier in ("low", "medium", "high", "critical") else "critical"
+    known = ("low", "medium", "high", "critical")
+    tier = f.asset_tier if f.asset_tier in known else "critical"
     if tier == "critical" and f.cvss >= 9.0:
         return "P1"
     ...
 try:
     out = validate(model(prompt), f.cve_id)
 except Exception:
-    return Decision(f.cve_id, "P1", "fail_closed", "model output rejected; routed to a human at P1")
+    return Decision(f.cve_id, "P1", "fail_closed",
+                    "model output rejected; routed to a human at P1")
 if RANK[out["priority"]] > RANK[floor]:
     d = Decision(f.cve_id, floor, "policy_floor", ...)
 ```

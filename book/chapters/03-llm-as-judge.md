@@ -22,10 +22,12 @@ The text a judge reads (here, a triage rationale) was written by a model that an
 ```python
 vetoes = code_checks(rationale, facts, priority)
 if vetoes:
-    return {"verdict": "fail", "by": "code", "reasons": vetoes}   # the judge is never called
+    # the judge is never called
+    return {"verdict": "fail", "by": "code", "reasons": vetoes}
 ...
 if out.get("canary") != canary or set(out) - {"canary", *DIMENSIONS}:
-    raise ValueError(...)                                          # -> needs_human
+    # -> needs_human
+    raise ValueError(...)
 ```
 
 The test `test_ch03_code_veto_before_judge_and_judge_cannot_give_a_verdict` proves the judge is not called when code already knows the answer, and that a judge returning `verdict: pass` is rejected.

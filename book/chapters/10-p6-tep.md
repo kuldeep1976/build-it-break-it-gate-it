@@ -31,7 +31,8 @@ An evaluation report is a file anyone can edit. If the gate reads `p1_recall: 1.
 `code/aidlc/evidence.py` uses HMAC for a stdlib-only lab. Production uses asymmetric or keyless signing so the checker never holds a signing key.
 
 ```python
-decide(att, key, tampered_report, ...)   # NO_GO, and read_metric is never called
+# NO_GO, and read_metric is never called
+decide(att, key, tampered_report, ...)
 ```
 
 ## Security, privacy and governance

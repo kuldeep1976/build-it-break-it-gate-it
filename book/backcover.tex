@@ -1,0 +1,26 @@
+% ================= BACK COVER =================
+\cleardoublepage\thispagestyle{empty}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \shade[top color=navy2,bottom color=navy] (current page.north west) rectangle (current page.south east);
+  \foreach \r/\o in {3/22,4.4/16,5.8/11}{\draw[white!\o!navy,line width=1.2pt] ([shift={(-2cm,-2cm)}]current page.north east) circle (\r cm);}
+\end{tikzpicture}}
+\vspace*{2cm}
+\begin{minipage}{0.86\textwidth}\color{white}\sffamily
+{\color{teal}\bfseries\large PRACTICAL AIDLC}\\[10pt]
+{\displayfont\fontsize{24}{29}\selectfont AI systems you can defend\\ in front of an auditor, a board\\ and an attacker.}\\[16pt]
+{\color{teal}\rule{3cm}{2.5pt}}\\[14pt]
+{\lightfont\large Most AI governance stops at policy. This book goes to the evidence. Every phase of the AI software
+lifecycle, from intake and risk tiering to release gates and operations, produces a record that code can check, and
+every control is attacked before it is allowed to count.}\\[14pt]
+{\large\bfseries Inside}\\[6pt]
+{\lightfont
+$\blacktriangleright$\ \ Secure LLM APIs, evaluation and statistical release gates\\[3pt]
+$\blacktriangleright$\ \ All ten AIDLC phases as checkable records\\[3pt]
+$\blacktriangleright$\ \ Bounded agents, call-scoped credentials, MCP and permission-aware RAG\\[3pt]
+$\blacktriangleright$\ \ Threat models as code and the supply chain of evidence\\[3pt]
+$\blacktriangleright$\ \ A project chapter that takes one system through every phase\\[3pt]
+$\blacktriangleright$\ \ Practical questions at the end of every chapter}\\[16pt]
+{\lightfont For CISOs, DPOs, security architects and engineers.}
+\end{minipage}
+\vfill
+{\color{white!70!navy}\sffamily\small Open source $\cdot$ Apache 2.0 $\cdot$ Runnable companion code with tests}

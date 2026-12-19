@@ -32,20 +32,20 @@ The framework templates developed alongside these chapters, and the short engage
 
 # Glossary
 
-**ADR.** Architecture decision record.
-**Attestation.** A signed statement binding evidence to its subject (bytes, plan, commit, run).
-**Canary.** A known-answer item used to measure whether a reviewer or judge catches what it should.
-**Clopper–Pearson.** An exact binomial confidence interval.
-**Completeness invariant.** Every declared input ends as an output or an escalation.
-**Fact ledger.** Facts recorded only from executed tool results, with provenance.
-**Fail closed.** On error, take the safe outcome. Never "fail silent": someone must find out.
-**Floor.** A deterministic minimum computed from facts.
-**MCP.** Model Context Protocol.
-**Mutation testing.** Deliberately breaking code to confirm that the tests notice.
-**Rule of Two.** An agent should not combine untrusted input, sensitive data and external communication.
-**Spine.** The machine-readable list of lifecycle artefacts by tier.
-**Tier (T1–T3).** Advisory; acts with approval; autonomous or outcome-determining.
-**TOFU.** Trust on first use: an explicit, reviewable decision to accept and pin an unpinned source.
+- **ADR.** Architecture decision record.
+- **Attestation.** A signed statement binding evidence to its subject (bytes, plan, commit, run).
+- **Canary.** A known-answer item used to measure whether a reviewer or judge catches what it should.
+- **Clopper–Pearson.** An exact binomial confidence interval.
+- **Completeness invariant.** Every declared input ends as an output or an escalation.
+- **Fact ledger.** Facts recorded only from executed tool results, with provenance.
+- **Fail closed.** On error, take the safe outcome. Never "fail silent": someone must find out.
+- **Floor.** A deterministic minimum computed from facts.
+- **MCP.** Model Context Protocol.
+- **Mutation testing.** Deliberately breaking code to confirm that the tests notice.
+- **Rule of Two.** An agent should not combine untrusted input, sensitive data and external communication.
+- **Spine.** The machine-readable list of lifecycle artefacts by tier.
+- **Tier (T1–T3).** Advisory; acts with approval; autonomous or outcome-determining.
+- **TOFU.** Trust on first use: an explicit, reviewable decision to accept and pin an unpinned source.
 
 # Running the Companion Code
 

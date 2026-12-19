@@ -36,8 +36,10 @@ Only a user-scope gap gets a challenge: consent cannot fix identity design, and 
 ## Practical demonstration
 
 ```python
-call(tok())                                         # E7: agent grant missing, plain 403
-call(tok(scope={"vuln:read"}), agent_grants=...)    # E6: step-up challenge with the needed scope
+# E7: agent grant missing, plain 403
+call(tok())
+# E6: step-up challenge with the needed scope
+call(tok(scope={"vuln:read"}), agent_grants=...)
 ```
 
 ## Security, privacy and governance

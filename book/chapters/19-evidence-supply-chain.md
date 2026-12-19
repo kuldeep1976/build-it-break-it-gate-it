@@ -30,8 +30,10 @@ Tools that decide what counts as evidence are gates too. When the assembler that
 
 ```python
 pins.check_source("b.md", b"edited", pins_)        # Refused: digest != pin
-pins.may_write("tools/registry.yamlx", "x", ["tools/registry.yaml"])   # False: exact file only
-testref.ref_ok("repo:t::TestK::test_m", root)       # True; a docstring "def test_x(" is not a test
+# False: exact file only
+pins.may_write("tools/registry.yamlx", "x", ["tools/registry.yaml"])
+# True; a docstring "def test_x(" is not a test
+testref.ref_ok("repo:t::TestK::test_m", root)
 ```
 
 ## Security, privacy and governance

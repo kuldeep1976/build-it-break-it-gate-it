@@ -28,8 +28,10 @@ P2 screens fields; P4 inventories stores. In the synthetic HR-assistant case, a 
 ## Practical demonstration
 
 ```python
-e.retrieve("redundancy", "emp-7", "manager")    # chunk lost its label -> treated as hr_only -> hidden
-e.erase("emp-7"); e.residual("emp-7")             # [] ; a store registered later is still blocked by the tombstone
+# chunk lost its label -> treated as hr_only -> hidden
+e.retrieve("redundancy", "emp-7", "manager")
+# [] ; a store registered later is still blocked by the tombstone
+e.erase("emp-7"); e.residual("emp-7")
 ```
 
 ## Security, privacy and governance

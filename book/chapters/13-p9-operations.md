@@ -26,8 +26,10 @@ In the operations lab, an agent that silently stopped working left every rate me
 ## Practical demonstration
 
 ```python
-ops.evaluate({**healthy_day, "escalations": 0})          # floor stopped firing -> recommend_only
-ops.evaluate({**healthy_day, "monitor_last_seen_age_min": 60})   # monitor silent -> manual
+# floor stopped firing -> recommend_only
+ops.evaluate({**healthy_day, "escalations": 0})
+# monitor silent -> manual
+ops.evaluate({**healthy_day, "monitor_last_seen_age_min": 60})
 ```
 
 ## Security, privacy and governance

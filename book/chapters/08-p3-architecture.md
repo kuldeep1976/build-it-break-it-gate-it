@@ -30,7 +30,8 @@ Architecture reviews usually check that a diagram exists. The failures that matt
 
 ```python
 architecture.check(plan)
-# AR2 scope laundering, AR3 identity not platform-issued, AR4 grants != tool scopes, AR7 Rule of Two broken
+# AR2 scope laundering        AR3 identity not platform-issued
+# AR4 grants != tool scopes    AR7 Rule of Two broken
 ```
 
 ## Security, privacy and governance

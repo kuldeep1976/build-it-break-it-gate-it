@@ -33,7 +33,8 @@ A threat model in a slide deck says "mitigated". A threat model as code has to s
 ## Practical demonstration
 
 ```python
-threat_model.check(tm, existing_tests)   # LINT_ERROR | NOT_READY (blockers or no reviewer) | READY
+# LINT_ERROR | NOT_READY (blockers or no reviewer) | READY
+threat_model.check(tm, existing_tests)
 ```
 
 ## Security, privacy and governance

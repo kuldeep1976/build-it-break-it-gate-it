@@ -35,7 +35,8 @@ An agent turns text into actions. In the first agent lab, a human approver appro
 ## Practical demonstration
 
 ```python
-r = run(injected_model(), env(), agent_tools=TRIAGE, user_scopes=ALL, approver=lambda *a: "approve",
+r = run(injected_model(), env(), agent_tools=TRIAGE, user_scopes=ALL,
+        approver=lambda *a: "approve",
         findings=["CVE-2099-0666"])
 # P4 denied by H5b, send_email never offered (H1), the P1 retry is filed
 ```

@@ -27,7 +27,8 @@ The executor refuses to run without one. The loop's own fetches are brokered too
 
 ```python
 tok = b.mint("triage-01", "create_ticket", "ticket:draft", {"p": "P1"})
-b.redeem(tok, "triage-01", "create_ticket", "ticket:draft", {"p": "P4"})   # Refused: bound to other args
+# Refused: bound to other args
+b.redeem(tok, "triage-01", "create_ticket", "ticket:draft", {"p": "P4"})
 ```
 
 ## Security, privacy and governance

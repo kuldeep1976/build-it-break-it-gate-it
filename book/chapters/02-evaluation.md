@@ -27,7 +27,8 @@ Without an evaluation, every model change, prompt tweak or guardrail edit is an 
 
 ```python
 m = evals.score(cases, results)
-ok, reasons = evals.gate(m)       # severe miss -> blocked even at 95% accuracy
+# severe miss -> blocked even at 95% accuracy
+ok, reasons = evals.gate(m)
 ```
 
 The test `test_ch02_severe_miss_blocks_even_with_high_accuracy` builds exactly that case: 19 correct P3s and one P1 filed as P4.

@@ -23,7 +23,8 @@ Every number in Chapters 1–20 comes from scripted models and synthetic data. T
 
 ```
 $ python -m aidlc.live
-{"status": "NOT_CONFIGURED", "reason": "TRIAGE_MODEL must be pinned explicitly (no default: ...)"}
+{"status": "NOT_CONFIGURED",
+ "reason": "TRIAGE_MODEL must be pinned explicitly (no default: ...)"}
 ```
 
 ## Security, privacy and governance

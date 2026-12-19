@@ -32,7 +32,8 @@ Gates that are each correct can compose into a wrong release: an approved threat
 
 ```python
 release.profile_rules({**GOOD, "floor_enabled": "yes"}, "T2")   # RP1
-release.readiness(dossier)                                       # GO / CONDITIONAL_GO / PRACTICE_PASS / NO_GO
+# GO / CONDITIONAL_GO / PRACTICE_PASS / NO_GO
+release.readiness(dossier)
 ```
 
 ## Security, privacy and governance

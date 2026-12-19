@@ -1,0 +1,30 @@
+-- Practical AIDLC: turn chapter conventions into styled boxes (LaTeX output only).
+local function raw(s) return pandoc.RawBlock("latex", s) end
+local WRAP = {["Key takeaways"] = "takeaways", ["Practical questions"] = "questions"}
+
+function Para(p)
+  local first = p.content[1]
+  if first and first.t == "Strong" and pandoc.utils.stringify(first):match("^Learning objective") then
+    local rest = pandoc.List()
+    for i = 2, #p.content do rest:insert(p.content[i]) end
+    while rest[1] and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do table.remove(rest, 1) end
+    return {raw("\\begin{objective}"), pandoc.Para(rest), raw("\\end{objective}")}
+  end
+  if first and first.t == "Emph" and pandoc.utils.stringify(first):match("^This is the next chapter") then
+    return {raw("\\begin{notebox}"), pandoc.Para(first.content), raw("\\end{notebox}")}
+  end
+end
+
+function Pandoc(doc)
+  local out, open = pandoc.List(), nil
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level <= 2 and open then out:insert(raw("\\end{" .. open .. "}")); open = nil end
+    if (b.t == "RawBlock" and b.text:match("\\part") or b.t == "RawBlock" and b.text:match("\\appendix")) and open then
+      out:insert(raw("\\end{" .. open .. "}")); open = nil
+    end
+    local env = b.t == "Header" and b.level == 2 and WRAP[pandoc.utils.stringify(b)]
+    if env then out:insert(raw("\\begin{" .. env .. "}")); open = env else out:insert(b) end
+  end
+  if open then out:insert(raw("\\end{" .. open .. "}")) end
+  return pandoc.Pandoc(out, doc.meta)
+end

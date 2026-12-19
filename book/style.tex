@@ -1,0 +1,136 @@
+% Practical AIDLC book design (Apache 2.0). Loaded with pandoc -H.
+\usepackage{fontspec}
+\setmainfont{CrimsonText-Regular.ttf}[Path=book/fonts/,BoldFont=CrimsonText-Bold.ttf,ItalicFont=CrimsonText-Italic.ttf,BoldItalicFont=CrimsonText-BoldItalic.ttf,Scale=1.12]
+\setsansfont{FiraSans-Regular.ttf}[Path=book/fonts/,BoldFont=FiraSans-SemiBold.ttf,ItalicFont=FiraSans-Italic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Path=book/fonts/,BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.84]
+\newfontfamily\displayfont{FiraSans-ExtraBold.ttf}[Path=book/fonts/]
+\newfontfamily\lightfont{FiraSans-Light.ttf}[Path=book/fonts/]
+\newfontfamily\symfont{DejaVuSans.ttf}[Path=book/fonts/]
+\usepackage{newunicodechar}
+\newunicodechar{→}{{\symfont\small →}}
+\newunicodechar{≥}{{\symfont\small ≥}}
+\newunicodechar{≠}{{\symfont\small ≠}}
+\newunicodechar{∩}{{\symfont\small ∩}}
+\newunicodechar{⊆}{{\symfont\small ⊆}}
+\newunicodechar{α}{{\symfont\small α}}
+\newunicodechar{·}{{\symfont ·}}
+
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navy2}{HTML}{13315C}
+\definecolor{teal}{HTML}{0EA5A0}
+\definecolor{tealsoft}{HTML}{E6F6F5}
+\definecolor{amber}{HTML}{E0901A}
+\definecolor{ambersoft}{HTML}{FDF3E3}
+\definecolor{inksoft}{HTML}{4A5568}
+\definecolor{codebg}{HTML}{F5F7FA}
+\definecolor{navysoft}{HTML}{EEF2F8}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,shadings,decorations.pathreplacing}
+\usepackage{eso-pic}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label={\color{teal}\small$\blacktriangleright$}}
+\usepackage{amssymb}
+\usepackage{microtype}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+% ---------- running heads
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\sffamily\footnotesize\color{inksoft}\leftmark}
+\fancyhead[R]{\sffamily\footnotesize\color{teal}\bfseries PRACTICAL AIDLC}
+\fancyfoot[C]{\sffamily\small\color{navy}\thepage}
+\renewcommand{\headrule}{{\color{teal}\hrule height 0.6pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{navy}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- chapter, section, part
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\color{navy}}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[navy] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+     \fill[teal] ([yshift=-0.9cm]current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+   \end{tikzpicture}%
+   {\color{teal}\bfseries\large\MakeUppercase{\chaptertitlename}}\hfill{\displayfont\fontsize{58}{58}\selectfont\color{teal!45}\thechapter}}
+  {-6pt}
+  {\displayfont\fontsize{26}{31}\selectfont\raggedright}
+  [\vspace{6pt}{\color{teal}\rule{3cm}{2.5pt}}]
+\titleformat{name=\chapter,numberless}[display]
+  {\sffamily\color{navy}}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[navy] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+     \fill[teal] ([yshift=-0.9cm]current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+   \end{tikzpicture}}
+  {0pt}
+  {\displayfont\fontsize{26}{31}\selectfont\raggedright}
+  [\vspace{6pt}{\color{teal}\rule{3cm}{2.5pt}}]
+\titlespacing*{\chapter}{0pt}{10pt}{22pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{}{0pt}{{\color{teal}\rule[-1pt]{4pt}{13pt}}\hspace{8pt}}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy2}}{}{0pt}{}
+
+\titleclass{\part}{page}
+\titleformat{\part}[display]
+  {\thispagestyle{empty}\AddToShipoutPictureBG*{\partbackground}\centering\color{white}\sffamily}
+  {\vspace*{5cm}{\color{teal}\bfseries\Large PART \thepart}}
+  {14pt}
+  {\displayfont\fontsize{38}{44}\selectfont}
+  [\vspace{10pt}{\color{teal}\rule{4cm}{3pt}}]
+\newcommand{\partbackground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[top color=navy2,bottom color=navy] (current page.north west) rectangle (current page.south east);
+    \foreach \r in {3,4.2,5.4,6.6}{\draw[white!14!navy,line width=1pt] ([yshift=-4cm]current page.south east) circle (\r cm);}
+    \foreach \i in {0,...,9}{\fill[teal!45!navy] ($([yshift=-4cm]current page.south east)+(90+\i*9:6cm)$) circle (3pt);}
+  \end{tikzpicture}}
+
+% ---------- tables of contents
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{navy}}
+\renewcommand{\cftchappagefont}{\sffamily\bfseries\color{teal}}
+\renewcommand{\cftpartfont}{\sffamily\bfseries\large\color{teal}}
+\renewcommand{\cftpartpagefont}{\sffamily\bfseries\large\color{teal}}
+\setlength{\cftchapnumwidth}{2.4em}
+\setlength{\cftpartnumwidth}{2.4em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\displayfont\fontsize{30}{34}\selectfont\color{navy}}
+
+% ---------- callout boxes (used by filters/boxes.lua)
+\newtcolorbox{objective}{enhanced,breakable,colback=tealsoft,colframe=teal,boxrule=0pt,leftrule=4pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\normalsize,
+  title={\sffamily\bfseries\small LEARNING OBJECTIVE},coltitle=teal,colbacktitle=tealsoft,
+  attach title to upper={\par\vspace{2pt}}}
+\newtcolorbox{takeaways}{enhanced,breakable,colback=ambersoft,colframe=amber,boxrule=0pt,leftrule=4pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=12pt,after skip=10pt,
+  title={\sffamily\bfseries\small KEY TAKEAWAYS},coltitle=amber!80!black,colbacktitle=ambersoft,
+  attach title to upper={\par\vspace{2pt}}}
+\newtcolorbox{questions}{enhanced,breakable,colback=navysoft,colframe=navy,boxrule=0pt,leftrule=4pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=12pt,
+  title={\sffamily\bfseries\small PRACTICAL QUESTIONS},coltitle=navy,colbacktitle=navysoft,
+  attach title to upper={\par\vspace{2pt}}}
+\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=amber,boxrule=0.8pt,arc=2pt,left=10pt,right=10pt,
+  fontupper=\itshape}
+
+% ---------- code
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
+\renewenvironment{Shaded}{\begin{tcolorbox}[enhanced,breakable,colback=codebg,colframe=codebg,boxrule=0pt,
+  borderline west={2.5pt}{0pt}{teal},arc=0pt,left=8pt,right=6pt,top=3pt,bottom=3pt]}{\end{tcolorbox}}
+\let\oldverbatim\verbatim
+\let\endoldverbatim\endverbatim
+\renewenvironment{verbatim}{\VerbatimEnvironment\begin{tcolorbox}[enhanced,breakable,colback=codebg,colframe=codebg,
+  boxrule=0pt,borderline west={2.5pt}{0pt}{navy2},arc=0pt,left=8pt,right=6pt,top=3pt,bottom=3pt]\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]}{\end{Verbatim}\end{tcolorbox}}
+
+% ---------- tables
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small\sffamily}
+\usepackage{colortbl}
+\arrayrulecolor{teal}
+\usepackage{needspace}
+\pretocmd{\section}{\needspace{6\baselineskip}}{}{}

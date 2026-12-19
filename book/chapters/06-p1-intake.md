@@ -28,7 +28,8 @@ In the synthetic portfolio used to build this chapter, four of six systems under
 ## Practical demonstration
 
 ```python
-r = intake.assess(HONEST, manifest_actions=[{"name": "create_ticket", "effect": "write", "approval": "none"}])
+r = intake.assess(HONEST, manifest_actions=[
+    {"name": "create_ticket", "effect": "write", "approval": "none"}])
 # -> tier T3, manifest_mismatch True, outcome OPEN
 ```
 

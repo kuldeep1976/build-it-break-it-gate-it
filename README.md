@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/cover.png" alt="Practical AIDLC cover" width="360"></p>
+
 # Practical AIDLC
 
 **Building Secure, Evidence-Driven AI Systems Across the Software Lifecycle**
@@ -29,7 +31,9 @@ python -m pytest -q          # 34 passed
 python -m aidlc.project      # the project chapter, end to end
 ```
 
-Rebuild the PDF (needs pandoc and XeLaTeX): `make pdf`.
+Rebuild the PDF (needs pandoc 3 and XeLaTeX with TikZ/tcolorbox): `make pdf`. The design lives in `book/style.tex`,
+`book/frontmatter.tex` (cover, title and copyright pages), `book/backcover.tex` and `book/filters/boxes.lua`; the fonts
+are bundled in `book/fonts/` so the build is identical everywhere.
 
 ## Principles
 
@@ -46,4 +50,5 @@ references against current versions before relying on them.
 
 ## License
 
-Book text, figures and code: [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+Book text, cover artwork, figures and code: [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+Bundled fonts keep their own licences (SIL OFL 1.1 for Crimson Text and Fira Sans; DejaVu licence): see `book/fonts/`.
