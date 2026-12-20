@@ -91,7 +91,7 @@ Every P3 package includes one diagram showing components, data stores, identitie
   \node[hl] (feed) at (8.9,-1.0) {CVE feed\\\tiny untrusted text};
   \draw[ar] (ag) -- (brk); \draw[ar] (ag) -- (reg); \draw[ar] (ag) -- (gw);
   \draw[ar] (gw) -- node[lb]{TB-1} (llm);
-  \draw[ar] (feed) -- node[lb]{TB-2} (ag);
+  \draw[ar] (feed.south) |- node[lb,pos=0.75]{TB-2} (0,-1.85) -- (ag.south);
 \end{tikzpicture}
 \end{center}
 ```

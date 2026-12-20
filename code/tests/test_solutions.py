@@ -140,3 +140,39 @@ def test_ch15():
     assert ch15.q2_grades() == {"rls_audience_floor": "RELIED_ON", "ingestion_directive_screen": "CONDITIONAL",
                                 "model_confidence_threshold": "NOT_A_CONTROL", "policy_floor_untested": "CONDITIONAL"}
     assert ch15.q5_coverage() == ["HM-03"]
+
+
+# ---- chapters 16-19 ----
+from solutions import ch16, ch17, ch18, ch19
+
+
+def test_ch16():
+    r = ch16.q1_severe_miss()
+    assert r["accuracy"] == 0.95 and not r["passed"] and r["reasons"][0].startswith("1 severe miss")
+    assert ch16.q2_skip_on_error().startswith("raised")
+    r = ch16.q3_raw_vs_system()
+    assert r["after"]["system_p1_recall"] == 1.0 and r["after"]["raw_p1_recall"] == 0.5 and r["after"]["rescued"] == 5
+    a = ch16.q5_dataset_hash([{"case_id": "b", "expected": "P1"}, {"case_id": "a", "expected": "P3"}])
+    assert a == ch16.q5_dataset_hash([{"case_id": "a", "expected": "P3"}, {"case_id": "b", "expected": "P1"}])
+
+
+def test_ch17():
+    assert ch17.q1_injected_verdict()["verdict"] == "needs_human"
+    assert ch17.q5_code_veto_and_canary() == {"veto": "code", "judge_called": False, "lost_canary": "needs_human"}
+    assert ch17.q3_verbose_judge() == {"flip_rate": 1.0}
+
+
+def test_ch18():
+    assert ch18.q1_sizes() == {"zero_failures": 29, "one_failure": 46, "one_failure_bound": 0.901}
+    assert ch18.q2_repeats({"a": [True] * 3, "b": [True, False, True]}) == \
+        {"n": 2, "passed": 1, "flaky": 1, "wrong_n_if_pooled": 6}
+    assert ch18.q3_mcnemar() == 0.992
+    assert ch18.q4_nine_of_nine() == {"lower_bound": 0.717, "gate_0.80": "INSUFFICIENT_EVIDENCE", "needed_for_0.80": 14}
+
+
+def test_ch19():
+    r = ch19.q1_tamper_and_replay()
+    assert r["tampered"][0].startswith("A3") and r["replayed"] == ["A7 run id replayed"]
+    assert ch19.q2_developer_signed() == ["A2 not signed by the CI evaluator role"]
+    r = ch19.q5_metric_not_read()
+    assert r["bad"]["outcome"] == "NO_GO" and r["reads_after_bad"] == 0 and r["good"] == "GO"
