@@ -189,3 +189,27 @@ def test_ch32_project_hr():
     assert r["P4_retrieval"]["citations_valid"] is False
     assert [f["case"] for f in r["P7_redteam"]["findings"]] == ["RT-3"]
     assert r["P4_erasure_residual"] == [] and r["P5_uncovered_critical_harms"] == ["HM-03"]
+
+
+def test_ch01_chunk_retrieve_prompt_and_loop():
+    text = " ".join(f"w{i}" for i in range(100))
+    parts = llm_basics.chunk(text, max_words=40, overlap=10)
+    assert len(parts) == 3 and parts[1].split()[0] == "w30"                  # windows overlap by 10 words
+    with pytest.raises(ValueError):
+        llm_basics.chunk(text, 10, 10)
+    docs = ["annual leave carry over is five days", "phishing reports go to the security desk",
+            "payroll runs on the last working day"]
+    top = llm_basics.retrieve("how many leave days carry over", docs, k=1)
+    assert top[0][1] == docs[0]
+    msgs = llm_basics.build_prompt("q?", [docs[0]])
+    assert msgs[0]["role"] == "system" and "<doc>annual leave" in msgs[1]["content"]
+    script = iter([{"tool": "lookup_cve", "input": {"cve_id": "CVE-2099-0001"}},
+                   {"tool": "send_email", "input": {"to": "x@example.invalid"}},
+                   {"text": "CVE-2099-0001 is critical."}])
+    r = llm_basics.run_tool_loop(lambda m: next(script), {"lookup_cve": lambda cve_id: {"cvss": 9.8}}, "triage it")
+    assert r["answer"] == "CVE-2099-0001 is critical." and r["turns"] == 3
+    assert [t[0] for t in r["transcript"]] == ["tool", "refused", "answer"]
+    assert len(r["messages"]) == 5                                            # user + 2 x (request, result)
+    stuck = llm_basics.run_tool_loop(lambda m: {"tool": "lookup_cve", "input": {"cve_id": "x"}},
+                                     {"lookup_cve": lambda cve_id: {}}, "loop", max_turns=3)
+    assert stuck["answer"] is None and stuck["transcript"][-1] == ("stopped", "max_turns")
