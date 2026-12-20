@@ -1,0 +1,29 @@
+# AI use-case intake (Chapter 11). Copy one file per system. Every question accepts "unknown" (scored as worst case).
+# Validate and score with: python -c "import yaml,sys; from aidlc import intake; print(intake.assess(yaml.safe_load(open(sys.argv[1]))))" <file>
+system_id: SYS-XX
+name: ""
+owner: ""                     # accountable person and role
+purpose: ""                   # what, for whom, which business process
+deployment_status: idea       # idea | pilot | production | vendor_feature
+model_and_provider: unknown   # exact model + hosting option, or vendor-embedded
+declared_tier: unknown        # T1 | T2 | T3 | unknown
+actions:                      # repeat per action; leave empty if it only produces text
+  - name: ""
+    effect: unknown           # read | write | external | unknown
+    approval: unknown         # human | none | unknown
+people_impact: unknown        # none | informs_high_risk_decision | determines_outcome | unknown
+untrusted_input: unknown      # true | false | unknown
+untrusted_sources: []         # e.g. [user chat, wiki pages, vendor feed]
+sensitive_data: unknown       # true | false | unknown
+data_categories: []           # e.g. [employee records, asset register]
+external_comms: unknown       # true | false | unknown
+external_channels: []
+users: ""                     # internal | customers | public; approximate number
+regions: {users: [], processing: []}
+evidence:
+  manifest_export: ""         # file name
+  exported_by: ""             # not the owner
+  exported_at: ""
+  sha256: ""
+regulatory_flags: []          # raised by the intake; counsel decides
+approver: ""                  # named person who is not the owner

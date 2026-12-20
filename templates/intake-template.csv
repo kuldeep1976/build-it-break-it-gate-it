@@ -1,0 +1,17 @@
+Field,Answer format,Required,Notes
+System ID and name,SYS-XX name,yes,
+Owner,person and role,yes,accountable
+Purpose,one paragraph,yes,"what, for whom, which process"
+Deployment status,idea / pilot / production / vendor feature,yes,
+Model and provider,"exact model and hosting, or vendor-embedded",yes,
+Declared tier,T1 / T2 / T3 / unknown,yes,one axis only
+Actions (per action),name; effect read/write/external/unknown; approval human/none/unknown,yes,unknown approval = autonomous
+People impact,none / informs high-risk decision / determines outcome / unknown,yes,
+Untrusted input,yes / no / unknown + sources,yes,
+Sensitive or personal data,yes / no / unknown + categories,yes,
+External communication,yes / no / unknown + channels,yes,
+Users,internal / customers / public; number,no,
+Regions,users and processing,no,
+Evidence,"export file, exported by, date, sha256",yes,taken by someone other than the owner
+Regulatory flags,raised automatically,auto,counsel decides
+Approver,"named person, not the owner",yes,

@@ -1,11 +1,11 @@
 % Build It, Break It, Gate It book design (Apache 2.0). Loaded with pandoc -H.
 \usepackage{fontspec}
-\setmainfont{CrimsonText-Regular.ttf}[Path=book/fonts/,BoldFont=CrimsonText-Bold.ttf,ItalicFont=CrimsonText-Italic.ttf,BoldItalicFont=CrimsonText-BoldItalic.ttf,Scale=1.12]
-\setsansfont{FiraSans-Regular.ttf}[Path=book/fonts/,BoldFont=FiraSans-SemiBold.ttf,ItalicFont=FiraSans-Italic.ttf]
-\setmonofont{DejaVuSansMono.ttf}[Path=book/fonts/,BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.84]
-\newfontfamily\displayfont{FiraSans-ExtraBold.ttf}[Path=book/fonts/]
-\newfontfamily\lightfont{FiraSans-Light.ttf}[Path=book/fonts/]
-\newfontfamily\symfont{DejaVuSans.ttf}[Path=book/fonts/]
+\setmainfont{CrimsonText-Regular.ttf}[Path=../book/fonts/,BoldFont=CrimsonText-Bold.ttf,ItalicFont=CrimsonText-Italic.ttf,BoldItalicFont=CrimsonText-BoldItalic.ttf,Scale=1.12]
+\setsansfont{FiraSans-Regular.ttf}[Path=../book/fonts/,BoldFont=FiraSans-SemiBold.ttf,ItalicFont=FiraSans-Italic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Path=../book/fonts/,BoldFont=DejaVuSansMono-Bold.ttf,Scale=0.84]
+\newfontfamily\displayfont{FiraSans-ExtraBold.ttf}[Path=../book/fonts/]
+\newfontfamily\lightfont{FiraSans-Light.ttf}[Path=../book/fonts/]
+\newfontfamily\symfont{DejaVuSans.ttf}[Path=../book/fonts/]
 \usepackage{newunicodechar}
 \newunicodechar{→}{{\symfont\small →}}
 \newunicodechar{≥}{{\symfont\small ≥}}
@@ -73,9 +73,9 @@
   {\displayfont\fontsize{26}{31}\selectfont\raggedright}
   [\vspace{6pt}{\color{teal}\rule{3cm}{2.5pt}}]
 \titlespacing*{\chapter}{0pt}{10pt}{22pt}
-\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{}{0pt}{{\color{teal}\rule[-1pt]{4pt}{13pt}}\hspace{8pt}}
+\titleformat{\section}{\needspace{10\baselineskip}\sffamily\Large\bfseries\color{navy}}{}{0pt}{{\color{teal}\rule[-1pt]{4pt}{13pt}}\hspace{8pt}}
 \titlespacing*{\section}{0pt}{16pt}{6pt}
-\titleformat{\subsection}{\sffamily\large\bfseries\color{navy2}}{}{0pt}{}
+\titleformat{\subsection}{\needspace{8\baselineskip}\sffamily\large\bfseries\color{navy2}}{}{0pt}{}
 
 \titleclass{\part}{page}
 \titleformat{\part}[display]
@@ -119,6 +119,28 @@
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt,
   title={\sffamily\bfseries\small RUNNING EXAMPLE},coltitle=white,colbacktitle=navy2,
   borderline west={3pt}{0pt}{teal}}
+% ---------- learning-design boxes (fenced divs ::: {.class}, mapped by filters/boxes.lua)
+\newtcolorbox{roadmap}{enhanced,breakable,colback=navysoft,colframe=navysoft,boxrule=0pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries\small IN THIS CHAPTER},coltitle=navy,colbacktitle=navysoft,
+  attach title to upper={\par\vspace{2pt}},fontupper=\small}
+\newtcolorbox{keyterms}{enhanced,breakable,colback=white,colframe=teal,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries\small KEY TERMS},coltitle=white,colbacktitle=teal,fontupper=\small}
+\newtcolorbox{realworld}{enhanced,breakable,colback=white,colframe=navy,boxrule=0.8pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries\small IN THE REAL WORLD},coltitle=white,colbacktitle=navy,
+  borderline west={3pt}{0pt}{amber}}
+\newtcolorbox{tryit}{enhanced,breakable,colback=tealsoft,colframe=teal,boxrule=0pt,leftrule=3pt,arc=2pt,left=10pt,
+  right=10pt,top=5pt,bottom=5pt,title={\sffamily\bfseries\small TRY IT},coltitle=teal,colbacktitle=tealsoft,
+  attach title to upper={\ \ },fontupper=\small}
+\newtcolorbox{troubleshoot}{enhanced,breakable,colback=ambersoft,colframe=amber,boxrule=0.6pt,arc=2pt,left=10pt,
+  right=10pt,top=6pt,bottom=6pt,title={\sffamily\bfseries\small TROUBLESHOOTING},coltitle=white,colbacktitle=amber,
+  fontupper=\small}
+\newtcolorbox{realmodel}{enhanced,breakable,colback=codebg,colframe=navy2,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries\small OPTIONAL: WITH A REAL MODEL},coltitle=white,colbacktitle=navy2}
+\newtcolorbox{foryou}{enhanced,breakable,colback=white,colframe=teal,boxrule=0.6pt,arc=2pt,left=10pt,right=10pt,
+  top=6pt,bottom=6pt,title={\sffamily\bfseries\small WHAT THIS MEANS FOR YOU},coltitle=white,colbacktitle=teal,
+  fontupper=\small}
+\newtcolorbox{figdesc}{enhanced,colback=white,colframe=white,boxrule=0pt,left=14pt,right=14pt,top=0pt,bottom=2pt,
+  fontupper=\footnotesize\itshape\color{inksoft}}
 \newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=amber,boxrule=0.8pt,arc=2pt,left=10pt,right=10pt,
   fontupper=\itshape}
 
@@ -139,4 +161,4 @@
 \usepackage{colortbl}
 \arrayrulecolor{teal}
 \usepackage{needspace}
-\pretocmd{\section}{\needspace{6\baselineskip}}{}{}
+% (S37: needspace moved into the section format; pretocmd interacted badly with longtable)

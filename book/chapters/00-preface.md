@@ -28,7 +28,7 @@ This is a practical guide to building AI systems that you can defend in front of
 | AI or software engineer | 1, 4–10 | 15–19, 23, 25 | 28–30 |
 | Auditor or assessor | 3, 11, 19 | 20, 22, 29–31 | 4–10 |
 
-**How each chapter works.** A teal *learning objective*; why the topic matters; core concepts; a practical demonstration from the companion code; security, privacy and governance notes; a *running example*; an enterprise use case; amber *key takeaways*; and navy *practical questions*. Answers and hints are in Appendix D, and a one-page checklist per chapter is in Appendix C.
+**How each chapter works.** Each chapter opens with an *In this chapter* roadmap (level, time, prerequisites), a *Key terms* box and, where one exists, an *In the real world* case with its sources. Concepts are explained from first principles, with diagrams and *Try it* steps along the way. A hands-on section walks through the companion code, with full annotated listings, an optional *With a real model* sidebar and a *Troubleshooting* box. The chapter then covers common mistakes, security and governance, a *Running example*, *What this means for you* by role, an enterprise use case, *Key takeaways* and graded *Practical questions*, with worked solutions in `code/solutions/` and answers in Appendix D. Editable templates are in `templates/`. (Chapters 1 and 11 follow this full format in this edition; the others are being expanded to it.)
 
 **Three running examples** recur throughout (Chapter 3 introduces them): **SYS-01A**, a vulnerability-triage agent; **SYS-02**, an HR policy assistant built on RAG; and **SYS-06**, a SOC copilot that recommends closures and host isolation.
 

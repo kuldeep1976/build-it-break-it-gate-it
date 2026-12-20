@@ -21,6 +21,19 @@ function Para(p)
   end
 end
 
+local DIVS = {roadmap=1, keyterms=1, realworld=1, tryit=1, troubleshoot=1, realmodel=1, foryou=1, figdesc=1}
+
+function Div(d)
+  for _, c in ipairs(d.classes) do
+    if DIVS[c] then
+      local out = pandoc.List({raw("\\begin{" .. c .. "}")})
+      out:extend(d.content)
+      out:insert(raw("\\end{" .. c .. "}"))
+      return out
+    end
+  end
+end
+
 function Pandoc(doc)
   local out, open = pandoc.List(), nil
   for _, b in ipairs(doc.blocks) do
