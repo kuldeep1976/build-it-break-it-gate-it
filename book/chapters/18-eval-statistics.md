@@ -71,7 +71,7 @@ Turn the formula around: to show recall ≥ t with all n passing, you need α^(1
   \draw[->,inksoft] (0,0.5) -- (0,1.02) node[above]{lower bound};
   \foreach \y in {0.6,0.7,0.8,0.9,1.0}{\draw[inksoft] (-0.6,\y) -- (0,\y) node[left,font=\sffamily\tiny]{\y};}
   \foreach \x in {10,20,30,40,50,60}{\draw[inksoft] (\x,0.5) -- (\x,0.49) node[below,font=\sffamily\tiny]{\x};}
-  \draw[teal,line width=1.2pt,domain=4.5:62,samples=60] plot (\x,{0.05^(1/\x)});
+  \draw[okgreen,line width=1.2pt,domain=4.5:62,samples=60] plot (\x,{0.05^(1/\x)});
   \foreach \t/\n in {0.80/14,0.90/29,0.95/59}{
     \draw[amber,dashed] (0,\t) -- (\n,\t);
     \draw[amber,dashed] (\n,0.5) -- (\n,\t);

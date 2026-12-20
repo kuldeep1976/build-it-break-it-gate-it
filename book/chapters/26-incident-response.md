@@ -58,7 +58,7 @@ A runbook decided in advance, and enforced in code where possible, fixes both.
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\scriptsize,
   st/.style={draw=navy,fill=navysoft,rounded corners=2pt,minimum width=1.75cm,minimum height=0.95cm,align=center},
-  arr/.style={-Stealth,line width=0.9pt,teal}]
+  arr/.style={-Stealth,line width=0.9pt,okgreen}]
   \node[st,draw=amber,fill=ambersoft] (d) {Detect};
   \node[st,right=0.3cm of d] (c) {Contain\\kill switch,\\revoke creds};
   \node[st,right=0.3cm of c] (e) {Preserve\\verify + snapshot\\audit};

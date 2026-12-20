@@ -59,7 +59,7 @@ The operating model is what makes the lifecycle in this book run: it puts names 
   lay/.style={draw=navy,fill=navysoft,rounded corners=3pt,minimum width=12.5cm,minimum height=1.05cm,align=center}]
   \node[lay,fill=navy,text=white] (b) {\textbf{Board and executive}: risk appetite, investment, quarterly AI risk report};
   \node[lay,below=0.25cm of b] (c) {\textbf{AI governance council} (CISO, DPO, legal, risk, business, engineering): policy, tiers, exceptions};
-  \node[lay,below=0.25cm of c,fill=tealsoft,draw=teal] (s) {\textbf{Second line}: security architecture, privacy, model risk -- independent review, red team, approvals};
+  \node[lay,below=0.25cm of c,fill=tealsoft,draw=okgreen] (s) {\textbf{Second line}: security architecture, privacy, model risk -- independent review, red team, approvals};
   \node[lay,below=0.25cm of s,fill=ambersoft,draw=amber] (f) {\textbf{First line}: system owners and engineering -- build, operate, produce lifecycle records};
   \node[lay,below=0.25cm of f,fill=white] (a) {\textbf{Third line}: internal audit -- tests that the gates work, samples evidence};
 \end{tikzpicture}

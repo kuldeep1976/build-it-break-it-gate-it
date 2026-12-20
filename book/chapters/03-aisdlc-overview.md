@@ -69,7 +69,7 @@ This book is about the second axis. The two meet in one place: the records. When
 \begin{tikzpicture}[font=\sffamily\scriptsize]
   \foreach \i/\t in {1/Intake,2/Feasibility,3/Architecture,4/Data,5/Develop,6/Evaluate,7/Threat model,8/Release,9/Operate,10/Improve}{
     \pgfmathsetmacro{\a}{90-(\i-1)*36}
-    \node[circle,draw=teal,line width=1.2pt,fill=tealsoft,minimum size=1.05cm,text=navy,font=\sffamily\bfseries\small] (p\i) at (\a:3.1cm) {P\i};
+    \node[circle,draw=okgreen,line width=1.2pt,fill=tealsoft,minimum size=1.05cm,text=navy,font=\sffamily\bfseries\small] (p\i) at (\a:3.1cm) {P\i};
     \node[text=inksoft,align=center] at (\a:4.6cm) {\t};
   }
   \foreach \i in {1,...,10}{\pgfmathtruncatemacro{\j}{mod(\i,10)+1}\draw[-stealth,amber,line width=1pt] (p\i) -- (p\j);}

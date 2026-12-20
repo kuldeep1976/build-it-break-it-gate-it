@@ -60,7 +60,7 @@ Each pattern adds a **trust boundary** between agents that must be designed as c
   \node[ag,below right=1.2cm and 0.6cm of p] (a) {Actor\\\scriptsize drafts tickets};
   \draw[arr,navy] (p) -- node[left,align=right,font=\scriptsize]{delegate:\\scopes $\cap$ parent} (r);
   \draw[arr,navy] (p) -- node[right,font=\scriptsize]{delegate} (a);
-  \draw[arr,teal] (r) -- node[below,align=center,font=\scriptsize]{structured hand-off\\\{cve\_id, cvss\}: taint stops} (a);
+  \draw[arr,okgreen] (r) -- node[below,align=center,font=\scriptsize]{structured hand-off\\\{cve\_id, cvss\}: taint stops} (a);
   \draw[arr,amber,dashed] (r.south) to[bend right=35] node[below,font=\scriptsize,text=amber]{free text: taint travels} (a.south);
 \end{tikzpicture}
 \end{center}

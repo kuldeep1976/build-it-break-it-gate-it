@@ -20,7 +20,7 @@
   % evidence arcs: each phase hands a record to the next
   \foreach \i in {0,...,9}{
     \pgfmathsetmacro{\a}{90-\i*36-8}\pgfmathsetmacro{\b}{90-\i*36-28}
-    \draw[amber,line width=1.4pt,-{stealth}] ($(C)+(\a:4.95cm)$) arc (\a:\b:4.95cm);}
+    \draw[white!75!teal,line width=1.4pt,-{stealth}] ($(C)+(\a:4.95cm)$) arc (\a:\b:4.95cm);}
   % centre: shield with a check gate
   \begin{scope}[shift={(C)},scale=1.25]
     \fill[teal!90!black,opacity=0.95] (0,1.35) .. controls (0.75,1.15) and (1.05,1.1) .. (1.1,1.0)
@@ -39,7 +39,7 @@
     {\color{white}\sffamily\bfseries\LARGE \bookauthor}\\[6pt]
     {\color{white!75!navy}\sffamily\small LLMs $\cdot$ Agents $\cdot$ MCP $\cdot$ RAG $\cdot$ Red Teaming $\cdot$ Release Gates $\cdot$ Governance}};
   \node[anchor=south east,align=right] at ($(current page.south east)+(-1.6cm,2.2cm)$) {%
-    {\color{amber}\sffamily\bfseries\small 3RD EDITION}\\[3pt]{\color{white!70!navy}\sffamily\scriptsize Open source $\cdot$ Apache 2.0}};
+    {\color{teal}\sffamily\bfseries\small 3RD EDITION}\\[3pt]{\color{white!70!navy}\sffamily\scriptsize Open source $\cdot$ Apache 2.0}};
 \end{tikzpicture}
 \end{titlepage}
 

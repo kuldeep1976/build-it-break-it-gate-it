@@ -112,7 +112,7 @@ Everything the model sees in one request is called its **context**. In a typical
   \node[box] (sys) {System prompt\\\scriptsize your instructions};
   \node[hot,below=0.25cm of sys] (usr) {User message\\\scriptsize may be hostile};
   \node[hot,below=0.25cm of usr] (doc) {Retrieved text,\\tool results\\\scriptsize untrusted data};
-  \node[draw=teal,line width=1.2pt,fill=tealsoft,rounded corners=3pt,minimum height=3.3cm,text width=2.6cm,align=center,right=1.1cm of usr] (ctx) {\textbf{Context window}\\[2pt]\scriptsize one stream of tokens:\\instructions and data\\are not separated};
+  \node[draw=okgreen,line width=1.2pt,fill=tealsoft,rounded corners=3pt,minimum height=3.3cm,text width=2.6cm,align=center,right=1.1cm of usr] (ctx) {\textbf{Context window}\\[2pt]\scriptsize one stream of tokens:\\instructions and data\\are not separated};
   \node[box,right=1.1cm of ctx] (llm) {\textbf{Model}\\\scriptsize predicts the next token, repeatedly};
   \node[box,above=0.35cm of llm] (txt) {Text answer};
   \node[box,below=0.35cm of llm,draw=amber,fill=ambersoft] (tool) {Tool call request\\\scriptsize your code decides};
@@ -210,7 +210,7 @@ An **agent** is a program that runs this loop:
   \draw[->,navy] (0,-0.8) -- node[above]{task} (3.2,-0.8);
   \draw[->,navy] (3.2,-1.4) -- node[above]{context + offered tools} (6.4,-1.4);
   \draw[->,amber!80!black] (6.4,-2.0) -- node[above]{tool call (request)} (3.2,-2.0);
-  \node[draw=teal,fill=white,align=center,font=\sffamily\tiny] at (3.2,-2.6) {offered? valid? allowed?\\ code decides};
+  \node[draw=okgreen,fill=white,align=center,font=\sffamily\tiny] at (3.2,-2.6) {offered? valid? allowed?\\ code decides};
   \draw[->,navy] (3.2,-3.2) -- node[above]{run with credentials} (9.6,-3.2);
   \draw[->,amber!80!black] (9.6,-3.8) -- node[above]{result (may be untrusted)} (3.2,-3.8);
   \draw[->,navy] (3.2,-4.4) -- node[above]{context + result} (6.4,-4.4);
@@ -251,7 +251,7 @@ An **embedding** is a list of numbers (a vector) that represents the meaning of 
   \node[st,right=of d] (c) {Chunk};
   \node[st,right=of c] (e) {Embed};
   \node[st,right=of e] (i) {Vector index\\\tiny labels kept};
-  \node[st,below=0.9cm of i,draw=teal,fill=tealsoft] (r) {Retrieve top-k\\\tiny + permission filter};
+  \node[st,below=0.9cm of i,draw=okgreen,fill=tealsoft] (r) {Retrieve top-k\\\tiny + permission filter};
   \node[st,left=of r] (q) {Embed question};
   \node[st,right=of r] (p) {Assemble prompt\\\tiny docs as data};
   \node[st,right=of p] (m) {Model answers\\\tiny with citations};

@@ -18,15 +18,17 @@
 \newunicodechar{·}{{\symfont ·}}
 
 \usepackage{xcolor}
-\definecolor{navy}{HTML}{0B1F3A}
-\definecolor{navy2}{HTML}{13315C}
-\definecolor{teal}{HTML}{0EA5A0}
-\definecolor{tealsoft}{HTML}{E6F6F5}
-\definecolor{amber}{HTML}{E0901A}
-\definecolor{ambersoft}{HTML}{FDF3E3}
-\definecolor{inksoft}{HTML}{4A5568}
+\definecolor{navy}{HTML}{0F2A4A}
+\definecolor{navy2}{HTML}{1B3D66}
+\definecolor{teal}{HTML}{F28C28}
+\definecolor{tealsoft}{HTML}{E3F1EA}
+\definecolor{amber}{HTML}{C2410C}
+\definecolor{ambersoft}{HTML}{FDEBD8}
+\definecolor{inksoft}{HTML}{5A6472}
 \definecolor{codebg}{HTML}{F5F7FA}
-\definecolor{navysoft}{HTML}{EEF2F8}
+\definecolor{navysoft}{HTML}{EEF2F7}
+% Palette: teal is the brand accent (orange); okgreen marks safe/control; amber marks warnings/untrusted
+\definecolor{okgreen}{HTML}{2E8B57}
 
 \usepackage{tikz}
 \usetikzlibrary{calc,shadings,decorations.pathreplacing,positioning,arrows.meta,fit}
@@ -52,7 +54,7 @@
   bx/.style={draw=navy,fill=navysoft,rounded corners=2pt,minimum height=0.8cm,text width=2.2cm,align=center,font=\sffamily\scriptsize},
   wbx/.style={bx,text width=3.0cm},
   hl/.style={draw=amber,fill=ambersoft,rounded corners=2pt,minimum height=0.8cm,text width=2.2cm,align=center,font=\sffamily\scriptsize},
-  ok/.style={draw=teal,fill=tealsoft,rounded corners=2pt,minimum height=0.8cm,text width=2.2cm,align=center,font=\sffamily\scriptsize},
+  ok/.style={draw=okgreen,fill=tealsoft,rounded corners=2pt,minimum height=0.8cm,text width=2.2cm,align=center,font=\sffamily\scriptsize},
   dk/.style={draw=navy,fill=navy,text=white,rounded corners=2pt,minimum height=0.8cm,text width=2.2cm,align=center,font=\sffamily\scriptsize\bfseries},
   ar/.style={-Stealth,navy,line width=0.8pt},
   dar/.style={-Stealth,amber!85!black,line width=0.8pt,dashed},
@@ -122,9 +124,9 @@
 \renewcommand{\cfttoctitlefont}{\displayfont\fontsize{30}{34}\selectfont\color{navy}}
 
 % ---------- callout boxes (used by filters/boxes.lua)
-\newtcolorbox{objective}{enhanced,breakable,colback=tealsoft,colframe=teal,boxrule=0pt,leftrule=4pt,arc=2pt,
+\newtcolorbox{objective}{enhanced,breakable,colback=tealsoft,colframe=okgreen,boxrule=0pt,leftrule=4pt,arc=2pt,
   left=10pt,right=10pt,top=6pt,bottom=6pt,fontupper=\normalsize,
-  title={\sffamily\bfseries\small LEARNING OBJECTIVE},coltitle=teal,colbacktitle=tealsoft,
+  title={\sffamily\bfseries\small LEARNING OBJECTIVE},coltitle=okgreen,colbacktitle=tealsoft,
   attach title to upper={\par\vspace{2pt}}}
 \newtcolorbox{takeaways}{enhanced,breakable,colback=ambersoft,colframe=amber,boxrule=0pt,leftrule=4pt,arc=2pt,
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=12pt,after skip=10pt,
@@ -147,8 +149,8 @@
 \newtcolorbox{realworld}{enhanced,breakable,colback=white,colframe=navy,boxrule=0.8pt,arc=2pt,left=10pt,right=10pt,
   top=6pt,bottom=6pt,title={\sffamily\bfseries\small IN THE REAL WORLD},coltitle=white,colbacktitle=navy,
   borderline west={3pt}{0pt}{amber}}
-\newtcolorbox{tryit}{enhanced,breakable,colback=tealsoft,colframe=teal,boxrule=0pt,leftrule=3pt,arc=2pt,left=10pt,
-  right=10pt,top=5pt,bottom=5pt,title={\sffamily\bfseries\small TRY IT},coltitle=teal,colbacktitle=tealsoft,
+\newtcolorbox{tryit}{enhanced,breakable,colback=tealsoft,colframe=okgreen,boxrule=0pt,leftrule=3pt,arc=2pt,left=10pt,
+  right=10pt,top=5pt,bottom=5pt,title={\sffamily\bfseries\small TRY IT},coltitle=okgreen,colbacktitle=tealsoft,
   attach title to upper={\ \ },fontupper=\small}
 \newtcolorbox{troubleshoot}{enhanced,breakable,colback=ambersoft,colframe=amber,boxrule=0.6pt,arc=2pt,left=10pt,
   right=10pt,top=6pt,bottom=6pt,title={\sffamily\bfseries\small TROUBLESHOOTING},coltitle=white,colbacktitle=amber,

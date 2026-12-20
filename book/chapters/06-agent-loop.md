@@ -62,10 +62,10 @@ An agent acts on behalf of a user, with its own capabilities, for a particular t
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\scriptsize]
   \draw[navy,line width=1pt] (0,0) circle (1.9);
-  \draw[teal,line width=1pt] (2.6,0) circle (1.9);
+  \draw[okgreen,line width=1pt] (2.6,0) circle (1.9);
   \draw[amber,line width=1pt] (1.3,-2.2) circle (1.9);
   \node[font=\sffamily\scriptsize\bfseries,text=navy] at (-1.2,2.15) {User scopes};
-  \node[font=\sffamily\scriptsize\bfseries,text=teal!70!black] at (3.8,2.15) {Agent tools};
+  \node[font=\sffamily\scriptsize\bfseries,text=okgreen!70!black] at (3.8,2.15) {Agent tools};
   \node[font=\sffamily\scriptsize\bfseries,text=amber!80!black] at (1.3,-4.35) {Task intent};
   \node[font=\sffamily\tiny,align=center] at (-0.8,0.5) {mail:send\\(user has it)};
   \node[font=\sffamily\tiny,align=center] at (3.4,0.5) {admin tools\\(agent has)};

@@ -103,7 +103,7 @@ Why "unknown" scores worst? Because the alternative rewards ignorance. If unknow
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\scriptsize,
   q/.style={draw=navy,fill=navysoft,rounded corners=2pt,text width=3.6cm,align=center,minimum height=0.8cm},
-  t/.style={draw=teal,fill=tealsoft,rounded corners=2pt,minimum width=0.9cm,minimum height=0.6cm,font=\sffamily\bfseries\scriptsize},
+  t/.style={draw=okgreen,fill=tealsoft,rounded corners=2pt,minimum width=0.9cm,minimum height=0.6cm,font=\sffamily\bfseries\scriptsize},
   arr/.style={-Stealth,navy,line width=0.7pt}]
   \node[q] (a) {Any write or external action?};
   \node[q,below=0.55cm of a] (b) {Human approval before \emph{every} such action (shown in the manifest)?};
@@ -172,7 +172,7 @@ Open `templates/intake-template.yaml`, leave every answer as `unknown` and score
   \node[s] (rec) at (4,0) {Reconciled\\[-1pt]\tiny export attached};
   \node[s,draw=amber,fill=ambersoft] (open) at (8.6,0) {OPEN};
   \node[s,draw=amber,fill=white] (rej) at (0,-2.6) {REJECTED\\[-1pt]\tiny counsel confirms};
-  \node[s,draw=teal,fill=tealsoft] (pass) at (4,-2.6) {PASSED\\[-1pt]\tiny to Phase 2};
+  \node[s,draw=okgreen,fill=tealsoft] (pass) at (4,-2.6) {PASSED\\[-1pt]\tiny to Phase 2};
   \node[s] (park) at (8.6,-2.6) {PARKED};
   \draw[arr] (sub) -- (rec);
   \draw[arr] (rec.east) -- node[lab,above=1pt]{unknowns or mismatch} (open.west);
@@ -180,7 +180,7 @@ Open `templates/intake-template.yaml`, leave every answer as `unknown` and score
   \draw[arr] (rec) -- node[lab,right=2pt]{complete, consistent,\\independently approved} (pass);
   \draw[arr] (rec.south west) -- node[lab,left=2pt]{prohibited-practice\\indicator} (rej.north east);
   \draw[arr] (open) -- node[lab,right=2pt]{no owner\\or budget} (park);
-  \draw[arr,dashed,teal] (pass.east) -- ++(1.3,0) |- node[lab,pos=0.25,right=2pt]{change trigger\\(Chapter 27)} ([yshift=-3mm]rec.east);
+  \draw[arr,dashed,okgreen] (pass.east) -- ++(1.3,0) |- node[lab,pos=0.25,right=2pt]{change trigger\\(Chapter 27)} ([yshift=-3mm]rec.east);
 \end{tikzpicture}
 \end{center}
 ```
