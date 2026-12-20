@@ -242,3 +242,40 @@ def test_ch27():
     p = ch27.q2_psi()
     assert p["same"][1] == "stable" and p["flipped"][1] == "investigate"
     assert "update AI register" in ch27.q4_decommission_sys02()
+
+
+# ---- chapters 28-31 ----
+import pytest
+from solutions import ch28, ch29, ch30, ch31
+
+
+def test_ch28():
+    assert "EU AI Act Art 50" in ch28.q1_sys02() and ch28.q1_unknown()[0][0] == "UNKNOWN FLAG"
+    assert len(ch28.q2_one_record_many_regimes("p4.data_inventory")) == 4
+    with pytest.raises(ValueError):
+        ch28.watch_entry("EU AI Act", "Art 50", "2026-08-02", "", "2026-12-20", "2027-03-20")
+
+
+def test_ch29():
+    old = ch29.q_lint_old()
+    assert old[0].startswith("A2") and old[1].startswith("A5") and sum(f.startswith("A6") for f in old) == 2
+    assert ch29.q_lint_fixed() == [] and ch29.q_duplicate()[0].startswith("A0")
+
+
+def test_ch30():
+    r = ch30.q1_raci()
+    assert r["good"] == [] and {f[:2] for f in r["bad"]} == {"G1", "G2", "G3"}
+    assert ch30.q2_inventory() == ["G4 SYS-06: deployed but not in the AI inventory", "G6 SYS-01A: review overdue"]
+    b = ch30.q4_board()
+    assert b["unregistered"] == ["SYS-06"] and b["open_critical_blockers"] == {"SYS-02": ["HM-03"]}
+
+
+def test_ch31():
+    p = ch31.q1_pins()
+    assert p["pinned_ok"].startswith("accepted") and p["edited"].startswith("refused: digest")
+    assert p["unpinned"] == "refused: unpinned" and p["tofu"].startswith("accepted")
+    assert ch31.q3_writes() == {"own_lab": True, "declared_extra": True, "ci_workflow": False,
+                                "the_pins_file": False, "prefix_trick": False}
+    assert ch31.q3_mutant_killed_by(ch31.ci_is_protected)
+    assert ch31.q4_testref() == {"top_level": True, "method": True, "docstring_only": False,
+                                 "unparseable": False, "escape_root": False}
