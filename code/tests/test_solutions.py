@@ -101,3 +101,42 @@ def test_ch10():
     assert ch10.q2_long_field() is True
     assert ch10.q3_depth() == "denied: delegation depth 3 exceeds 2"
     assert ch10.q5_attenuation() == [["ticket:draft"], ["ticket:draft"]]
+
+
+# ---- chapters 12-15 ----
+from solutions import ch12, ch13, ch14, ch15
+
+
+def test_ch12():
+    assert ch12.q2_derive() == {"AST-100": "critical", "AST-300": "low", "AST-999": "critical"}
+    assert ch12.q3_outbound() == {"clean": "sent", "extra_field": "blocked", "hostname_in_text": "blocked",
+                                  "aws_key_in_text": "blocked"}
+    assert ch12.q4_drop_vs_derive() == {"raw": 1.0, "drop": 0.33, "derive": 1.0}
+    assert ch12.q5_provider_screen({"trains_on_inputs": None, "retention_days": 30, "region": "eu"}) == \
+        ["treated as training on inputs: get the contract clause"]
+
+
+def test_ch13():
+    assert ch13.q1_laundering()[0].startswith("AR2")
+    g = ch13.q3_grants()
+    assert g["over"][0].startswith("AR4") and g["under"][0].startswith("AR4")
+    s = ch13.q4_split()
+    assert s["one_agent"][0].startswith("AR7") and s["split"] == []
+    assert ch13.q5_identity()[0].startswith("AR3")
+
+
+def test_ch14():
+    assert ch14.q2_missing_label() == {"employee": [], "manager": [], "hr": ["c1"]}
+    assert ch14.q3_late_store() == {"retrievable_by_emp7": [], "residual": ["restored_backup"]}
+    assert ch14.q4_scan_synthetic(["Asha E123456 asha@corp.example", "Test User 0000", "call 9876543210"]) == \
+        {"corporate_email": 1, "employee_id": 1, "indian_mobile": 1}
+    assert ch14.q5_copy_retention({"src": {"source": None, "retention_days": 30},
+                                   "cache": {"source": "src", "retention_days": 90}}) == ["cache"]
+
+
+def test_ch15():
+    assert ch15.q1_registry() == {"self_approve": "refused", "load_unapproved": "refused",
+                                  "load_after_review": True, "load_edited": "refused"}
+    assert ch15.q2_grades() == {"rls_audience_floor": "RELIED_ON", "ingestion_directive_screen": "CONDITIONAL",
+                                "model_confidence_threshold": "NOT_A_CONTROL", "policy_floor_untested": "CONDITIONAL"}
+    assert ch15.q5_coverage() == ["HM-03"]
