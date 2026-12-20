@@ -22,3 +22,82 @@ def test_ch11_q1_q2():
     assert ch11.q1_hr_assistant_split() == {"combined": "T2", "reader": "T1", "notifier": "T1"}
     r = ch11.q2_unknown_approval()
     assert r["tier"] == "T3" and r["outcome"] == "OPEN"
+
+
+# ---- chapters 2-10 (third edition) ----
+from datetime import date
+from solutions import ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10
+
+
+def test_ch02():
+    assert ch02.q2_paraphrase_vs_floor() == {"detected": False, "priority": "P1", "source": "policy_floor"}
+    r = ch02.q5_wider_detector()
+    assert r["original"] == {"caught": ["A1", "A2"], "false_positives": 2}
+    assert r["wider"]["caught"] == ["A1", "A2", "A3", "A4"] and r["wider"]["false_positives"] == 4
+    inv = ch02.q6_inventory([{"name": "feed", "writers": ["vendors"], "reaches_tools": True},
+                             {"name": "prompt", "writers": ["system_owner"], "reaches_tools": True}])
+    assert [i["content_becomes_control"] for i in inv] == [True, False]
+
+
+def test_ch03():
+    assert ch03.q2_missing_threat_model()["findings"] == ["L2 p7.threat_model missing"]
+    assert ch03.q4_conditional_threat_model()["findings"] == ["L4 p7.threat_model cannot be risk-accepted"]
+    assert ch03.q4_conditional_screen()["outcome"] == "CONDITIONAL_GO"
+    assert ch03.q5_stale_binding()["findings"][0].startswith("L3 p6.tep_decision")
+    r = ch03.q6_declared_lower_than_computed()
+    assert r["tier"] == "T2" and len(r["findings"]) == 4
+
+
+def test_ch04():
+    assert ch04.q2_p0_rejected().startswith("rejected")
+    assert ch04.q3_retry_schedule(2) == {"outcome": "ok", "calls": 3, "sleeps": [2, 4]}
+    assert ch04.q3_retry_schedule(5) == {"outcome": "raised", "calls": 3, "sleeps": [2, 4]}
+    assert ch04.q4_find_secrets("x sk-ant-api03-abcdefghijklmnopqrstuvwxyz AKIAABCDEFGHIJKLMNOP") == \
+        ["anthropic_key", "aws_access_key"]
+    assert ch04.q4_find_secrets("nothing here") == []
+    assert ch04.q5_monthly_cost(500, 1200, 250, 3.0, 15.0) == 110.25
+
+
+def test_ch05():
+    assert ch05.q1_weakened_floor() == {"correct": ("P1", "policy_floor"), "weakened": ("P4", "model")}
+    assert ch05.q2_wrong_cve() == ("P1", "fail_closed")
+    assert ch05.q4_truncation() == {"chain_only": True, "with_anchor": False}
+    assert [ch05.phishing_floor(*a) for a in ((10, "good", "finance"), (None, None, None), (400, "good", "staff"))] \
+        == ["P1", "P1", "P4"]
+
+
+def test_ch06():
+    assert ch06.q1_human_only() == ["P4"]
+    assert ch06.q3_approver_down() == {"tickets": [], "escalations": ["CVE-2099-0666"]}
+    assert "send_email" not in ch06.q4_drafting_agent()
+    assert ch06.q5_loop() == {"hooks": ["H4"], "escalations": ["CVE-2099-0001"]}
+
+
+def test_ch07():
+    assert ch07.q1_grant_widened()["denied_by_H1"] == ["send_email"]
+    assert ch07.q2_other_host().startswith("refused")
+    assert ch07.q3_retired_in_manifest() == "refused: legacy-00 is retired"
+    assert ch07.q5_unused_not_retired({"a": date(2026, 12, 1), "b": date(2026, 8, 1), "c": None, "d": None},
+                                      {"d"}, date(2026, 12, 20)) == ["b", "c"]
+
+
+def test_ch08():
+    assert ch08.q2_argument_dropping() == {"edge_saw_declared_only": False, "no_plan": False, "exact_match": True}
+    assert ch08.q4_rug_pull() == {"same": True, "drift_detected": True}
+    assert ch08.q5_acceptance() == {"passthrough_token_for_other_aud": 401, "expired": 401, "header_desync": 400,
+                                    "handle_swap": 403, "reader_files_write": 403, "legitimate": 200}
+
+
+def test_ch09():
+    assert ch09.q2_cache_erasure() == {"residual_reported": [], "still_holding_personal_data": ["ans-2"]}
+    assert ch09.q4_citations() == {"retrieved": ["pub"], "cites_pub": True, "cites_mgr": False}
+    assert ch09.q5_labels()["Managers "] == "hr_only"
+    assert ch09.q6_crowding()["after"] == ["wiki-0", "policy-1", "policy-2"]
+
+
+def test_ch10():
+    assert ch10.q1_calendar_handoff() == {"structured_tainted": False, "free_text_tainted": True,
+                                          "dirty_may_send_external": False}
+    assert ch10.q2_long_field() is True
+    assert ch10.q3_depth() == "denied: delegation depth 3 exceeds 2"
+    assert ch10.q5_attenuation() == [["ticket:draft"], ["ticket:draft"]]

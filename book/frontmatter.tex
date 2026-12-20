@@ -36,10 +36,10 @@
     {\color{teal}\rule{5cm}{3pt}}\\[14pt]
     {\color{white}\lightfont\fontsize{18}{23}\selectfont A Practical Guide to\\ Secure AI Development}};
   \node[anchor=south west,text width=12cm,align=left] at ($(current page.south west)+(2cm,2.2cm)$) {%
-    {\color{white}\sffamily\bfseries\LARGE KT}\\[6pt]
+    {\color{white}\sffamily\bfseries\LARGE \bookauthor}\\[6pt]
     {\color{white!75!navy}\sffamily\small LLMs $\cdot$ Agents $\cdot$ MCP $\cdot$ RAG $\cdot$ Red Teaming $\cdot$ Release Gates $\cdot$ Governance}};
   \node[anchor=south east,align=right] at ($(current page.south east)+(-1.6cm,2.2cm)$) {%
-    {\color{amber}\sffamily\bfseries\small 2ND EDITION}\\[3pt]{\color{white!70!navy}\sffamily\scriptsize Open source $\cdot$ Apache 2.0}};
+    {\color{amber}\sffamily\bfseries\small 3RD EDITION}\\[3pt]{\color{white!70!navy}\sffamily\scriptsize Open source $\cdot$ Apache 2.0}};
 \end{tikzpicture}
 \end{titlepage}
 
@@ -55,8 +55,8 @@
 {\color{navy}\displayfont\fontsize{40}{46}\selectfont Build It, Break It,\\ {\color{teal}Gate It}}\\[14pt]
 {\color{teal}\rule{4cm}{2.5pt}}\\[14pt]
 {\color{navy}\lightfont\fontsize{18}{23}\selectfont A Practical Guide to Secure AI Development}\\[3.5cm]
-{\color{navy}\sffamily\bfseries\Large KT}\\[6pt]
-{\color{inksoft}\sffamily Second edition \textbullet{} December 2026}
+{\color{navy}\sffamily\bfseries\Large \bookauthor}\\[6pt]
+{\color{inksoft}\sffamily Third edition \textbullet{} December 2026}
 \end{flushleft}
 \vfill
 {\color{inksoft}\sffamily\small Open source under the Apache License 2.0}
@@ -66,10 +66,10 @@
 \vspace*{\fill}
 {\small
 \noindent{\sffamily\bfseries\color{navy} Build It, Break It, Gate It} --- A Practical Guide to Secure AI Development\\
-Second edition (restructured), December 2026.
+Third edition (complete, expanded), December 2026.
 
 \medskip
-\noindent Copyright \copyright{} 2026 KT and contributors.
+\noindent Copyright \copyright{} 2026 \bookauthor{} and contributors.
 
 \medskip
 \noindent Licensed under the Apache License, Version 2.0 (the ``License''); you may not use this work except in
@@ -87,4 +87,37 @@ the time of writing; verify current versions before relying on them.
 \noindent Cover and interior design: original vector artwork, typeset with XeLaTeX in Crimson Text, Fira Sans and
 DejaVu Sans Mono. Companion code: the \texttt{code/} folder of the book's repository (Python 3.11+).
 }
+\newpage
+
+% ================= ABOUT THE AUTHOR AND AI DISCLOSURE =================
+\thispagestyle{empty}
+\vspace*{1.5cm}
+{\color{navy}\displayfont\fontsize{22}{26}\selectfont About the author}\par
+{\color{teal}\rule{3cm}{2.5pt}}\par\vspace{10pt}
+\noindent\textbf{\bookauthor} is a cybersecurity and privacy leader working with organisations at different stages of
+AI adoption, from first experiments to enterprise programmes. His work spans security architecture, governance, risk and
+compliance, data protection, and the secure engineering of AI systems. This book grew out of his own structured,
+hands-on journey to build an end-to-end, evidence-driven AI development lifecycle that security leaders can defend.
+
+\medskip
+\noindent\textbf{LinkedIn:} \href{\authorlinkedin}{\authorlinkedinshort}
+
+\vspace{1.2cm}
+\begin{tcolorbox}[enhanced,colback=ambersoft,colframe=amber,boxrule=0.8pt,arc=2pt,left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\sffamily\bfseries\small HOW THIS BOOK WAS MADE: AI DISCLOSURE AND DISCLAIMER},coltitle=white,colbacktitle=amber]
+This book was written with substantial help from generative AI (Claude, by Anthropic), working under the author's direction:
+drafting text, writing and testing the companion code, producing diagrams and checking sources. The author designed the
+structure, reviewed the content and made the editorial decisions.
+
+\smallskip
+\textbf{AI-assisted work can contain mistakes.} Despite tests on every code module and checks on cited sources, the text may
+contain errors, omissions or statements that have become outdated. Regulations, standards, products and prices change
+quickly. Verify anything you rely on against the primary source, and test any code before you use it. Nothing in this
+book is legal, regulatory or professional advice for your specific situation.
+
+\smallskip
+\textbf{Help improve it.} If you find a mistake, have a recommendation, or want to suggest a topic, please reach out to the
+author on LinkedIn (\href{\authorlinkedin}{\authorlinkedinshort}) or open an issue in the book's repository. Corrections
+will be credited in later editions.
+\end{tcolorbox}
 \newpage
