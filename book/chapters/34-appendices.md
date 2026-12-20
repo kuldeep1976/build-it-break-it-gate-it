@@ -34,11 +34,15 @@ python -m aidlc.project_hr                        # Chapter 32, project B
 | 16 | `evals.py` | 31 | `testref.py`, `pins.py` |
 | 17 | `judge.py` | 32–33 | `project.py`, `project_hr.py`, `live.py` |
 
+**Worked solutions.** `code/solutions/chNN.py` holds the worked solutions for each chapter's exercises; `code/tests/test_solutions.py` keeps them working. Run one with, for example, `python -c "from solutions import ch05; print(ch05.q1_weakened_floor())"` from the `code/` folder.
+
 **Real model calls (Chapters 4 and 33).** `pip install anthropic`. Set a spend-limited, project-scoped `ANTHROPIC_API_KEY` and an explicit `TRIAGE_MODEL`. Use synthetic data only.
 
 **Rebuilding this PDF.** `make pdf` at the repository root (needs pandoc 3 and XeLaTeX; fonts are bundled).
 
 # Templates and Consulting Formats
+
+Every template below has an editable Markdown and Word version in the repository's `templates/` folder (the intake also as YAML and CSV, scored by `aidlc.intake`). Each has a header, the tables its chapter describes and a gate checklist. Copy it into the system's repository and bind it to the version and commit.
 
 | Template | Phase | Chapter |
 |---|---|---|

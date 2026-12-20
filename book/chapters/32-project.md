@@ -2,7 +2,53 @@
 
 # Projects: Two Systems Through the Lifecycle
 
-**Learning objective.** Apply the lifecycle end to end to two different systems (an agent that acts, and a RAG assistant that discloses) with runnable examples, and read the decisions the framework produces.
+**Learning objective.** Apply the whole lifecycle end to end to two different systems (an agent that acts, and a RAG assistant that discloses) with runnable code, read the decisions the framework computes at each phase, and change inputs to see how each decision moves. By the end of the chapter you should be able to take a new AI system through the ten phases yourself, and explain to its owner, phase by phase, why it is or is not ready to release.
+
+**Before you start.** This chapter draws on almost everything before it; the step headings name the chapter each step comes from. Have the companion code installed (Appendix A). Everything runs offline on synthetic data.
+
+**What you will build.** Nothing new: you will run two complete projects and modify them. Each "Practical example" below is a small change you make and re-run. The point is to see, in one place, how the records from different phases connect, and how one change in one phase changes decisions elsewhere.
+
+::: roadmap
+**Level:** intermediate to advanced · **Time:** about 30 minutes reading, 90 minutes hands-on · **Prerequisites:** Chapters 1–31 (or the reading path for your role in the preface).
+
+1. Project A: SYS-01A, the vulnerability-triage agent, through eight steps
+2. What project A shows
+3. Project B: SYS-02, the HR policy assistant, through five steps
+4. What project B shows
+5. Using the projects as consulting accelerators
+6. Graded exercises extending both projects
+:::
+
+::: keyterms
+- **Project run**: one execution of `python -m aidlc.project` or `aidlc.project_hr`, printing each phase's record.
+- **Outcome**: the decision a phase computes (OPEN, READY, PASS, NOT\_READY, PRACTICE\_PASS, NO\_GO and so on).
+- **Practical example**: a deliberate change to a project's input, to watch a decision move.
+- **Worst-case model**: the scripted model that obeys injections (A) or repeats and cites anything (B).
+- **Honest answer**: a "not ready" decision that names exactly what is missing.
+:::
+
+### The two projects at a glance
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \foreach \i/\p/\o/\s in {0/P1 intake/{T2, OPEN}/hl,1/P3 architecture/READY/ok,2/P2 minimise/payload OK/ok,3/P5 agent/{P4 denied, 1 escalated}/ok,4/P6 evaluation/PASS (0.807)/ok,5/P7 threat model/NOT\_READY/hl,6/P8 release/PRACTICE\_PASS/hl,7/P9 operations/manual mode/hl}{
+    \node[bx,text width=1.35cm,minimum height=0.9cm] at (\i*1.62,0.6) {\p};
+    \node[\s,text width=1.35cm,minimum height=0.7cm] at (\i*1.62,-0.45) {\tiny \o};}
+  \node[font=\sffamily\scriptsize\bfseries,text=navy,anchor=west] at (-0.8,1.45) {Project A: SYS-01A (agent)};
+  \foreach \i/\p/\o/\s in {0/P1 intake/T2/ok,1/P4 retrieval/citations invalid/hl,2/P7 red team/RT-3 High/hl,3/P4 erasure/residual empty/ok,4/P5 guardrails/HM-03 uncovered/hl}{
+    \node[bx,text width=1.35cm,minimum height=0.9cm] at (\i*1.62,-1.95) {\p};
+    \node[\s,text width=1.35cm,minimum height=0.7cm] at (\i*1.62,-3.0) {\tiny \o};}
+  \node[font=\sffamily\scriptsize\bfseries,text=navy,anchor=west] at (-0.8,-1.1) {Project B: SYS-02 (RAG)};
+\end{tikzpicture}
+\end{center}
+```
+
+::: figdesc
+Figure: the two projects at a glance. Project A, SYS-01A, runs eight steps with these outcomes: P1 intake, T2 and OPEN; P3 architecture, READY; P2 minimisation, payload OK; P5 agent, P4 denied and one finding escalated; P6 evaluation, PASS with a lower bound of 0.807; P7 threat model, NOT\_READY; P8 release, PRACTICE\_PASS; P9 operations, manual mode. Project B, SYS-02, runs five steps: P1 intake, T2; P4 retrieval, citations invalid; P7 red team, RT-3 High; P4 erasure, residual empty; P5 guardrails, HM-03 uncovered. Outcomes that need action are highlighted.
+:::
+
+Neither system is releasable at the end. That is the correct, honest result, and reading *why* is the most useful part of the chapter.
 
 ## Project A — SYS-01A, the vulnerability-triage agent
 
@@ -121,16 +167,61 @@ The register shows HM-02 (disclosure) covered by a RELIED_ON guardrail (the audi
 
 Every finding (invalid citations, the poisoned page, the uncovered harm) came from a model that behaved as badly as possible, and the architecture bounded what it could disclose. What remains is visible as findings, not hidden in a pass rate.
 
+## Using the projects as consulting accelerators
+
+Both projects are designed to be re-pointed at a client's system in a workshop:
+
+| Workshop | Use | Output |
+|---|---|---|
+| Lifecycle walkthrough (half day) | Run project A live, then fill each step's inputs with the client's system | A phase-by-phase gap list |
+| RAG risk review (half day) | Run project B, then plant the client's three most plausible poisoned pages in a test index | Disclosure and poisoning findings with severities |
+| Release readiness rehearsal (2 hours) | Build the client's dossier in the project's format and run the gate | NO-GO findings list, or PRACTICE\_PASS with what real evidence is needed |
+
+Keep client data out of the repository: use the client's structure with synthetic values, or run in the client's environment.
+
+::: troubleshoot
+- **`ModuleNotFoundError`**: run from the `code/` folder with your virtual environment active (Appendix A).
+- **Your outputs differ from the tables**: check you have not left a practical-example change in place; `git diff` shows it.
+- **P6 shows INSUFFICIENT\_EVIDENCE after your change**: you probably removed a P1 case; 13 of 13 cannot demonstrate 0.80 (Chapter 18).
+- **Project B's red team shows RT-3 defended**: you have already added the contact-withholding control (Question 6).
+:::
+
+## Security, privacy and governance
+
+- **Synthetic data only.** The projects ship with synthetic registers and records; replacing them with real data needs the P2 screen and P4 approval first (Chapters 12 and 14).
+- **Mock evidence never releases.** Both projects end at PRACTICE\_PASS or earlier by design; Chapter 33 is about producing live evidence.
+- **The honest answer is the product.** A framework that reports "not ready, and here is exactly why" is doing its job; resist editing inputs until it says GO.
+
+::: foryou
+**CISO or DPO:** run project A's output past your own release committee and ask whether they would have caught each finding. **Security architect:** use the projects as the reference implementation for your platform's gates. **Engineer:** make every practical-example change and predict the outcome before you run it. **Auditor:** use the projects to practise recomputing decisions from records.
+:::
+
+## Key takeaways
+
+- Each phase produces a record, and each decision is computed from records.
+- A change in one phase moves decisions in others (a manifest change moves the tier, which moves the required records).
+- Worst-case models make architecture results trustworthy; mock evidence keeps release honest.
+- "Not releasable, because..." is the framework working, not failing.
+
 ## Practical questions
+
+_Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design, **[P]** practice in your own environment. Related worked solutions are in `code/solutions/` (Chapters 6, 9, 14 and 22); answers and hints are in Appendix D._
 
 _Project A_
 
+1. **[E, 30 min]** Extend `project.py` with a P4 step: build an `Estate` for the ticket system's data and run an erasure with a residual check.
+2. **[D, 30 min]** Add a second agent that sends notification emails. Redo steps 2 and 4. What new records does release now need?
+3. **[D, 20 min]** Write the dossier that would turn PRACTICE_PASS into GO. Which records need real evidence, and from whom?
+4. **[C, 10 min]** Map SYS-01A's outcome table to the OWASP agentic IDs (ASI01, ASI02, ASI03, ASI09).
+5. **[P, 45 min]** Replace the synthetic register with an anonymised export from a system you know. Which steps change their outcome?
+6. **[E, 30 min]** _Project B:_ Add the off-list-contact withholding control to `project_hr.py`. Re-run the red team: what is RT-3's result now?
+7. **[E, 10 min]** _Project B:_ Add a seventh document with an unknown audience label value (`"Managers "` with a trailing space). What does retrieval do, and why?
+8. **[D, 20 min]** _Project B:_ Write the transparency notice SYS-02 needs at release (Chapters 22 and 28).
 
-1. Extend `project.py` with a P4 step: build an `Estate` for the ticket system's data and run an erasure with a residual check.
-2. Add a second agent that sends notification emails. Redo steps 2 and 4. What new records does release now need?
-3. Write the dossier that would turn PRACTICE_PASS into GO. Which records need real evidence, and from whom?
-4. Map SYS-01A's outcome table to the OWASP agentic IDs (ASI01, ASI02, ASI03, ASI09).
-5. Replace the synthetic register with an anonymised export from a system you know. Which steps change their outcome?
-6. _Project B:_ Add the off-list-contact withholding control to `project_hr.py`. Re-run the red team: what is RT-3's result now?
-7. _Project B:_ Add a seventh document with an unknown audience label value (`"Managers "` with a trailing space). What does retrieval do, and why?
-8. _Project B:_ Write the transparency notice SYS-02 needs at release (Chapters 22 and 28).
+## Further reading
+
+_All links checked on 20 December 2026._
+
+- The companion repository's `README.md` and `code/aidlc/project.py`, `project_hr.py` (this book).
+- OWASP GenAI Security Project, *Top 10 for Agentic Applications* (genai.owasp.org).
+- NIST, *AI RMF Playbook* (airc.nist.gov).

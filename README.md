@@ -9,9 +9,10 @@ to build, govern and approve AI systems (LLM applications, agents, MCP servers, 
 code can check.
 
 - 📘 **Book (PDF):** [`dist/build-it-break-it-gate-it.pdf`](dist/build-it-break-it-gate-it.pdf): 33 chapters in five parts, plus appendices
-- 🧪 **Code:** [`code/`](code): one runnable module per chapter, 48 tests, Python 3.11+, no network or API key needed
+- 🧪 **Code:** [`code/`](code): one runnable module per chapter, worked solutions in `code/solutions/`, 82 tests, Python 3.11+, no network or API key needed
 - 🛠 **Projects:** `python -m aidlc.project` (triage agent) and `python -m aidlc.project_hr` (HR RAG assistant)
-- ✅ Practical questions in every chapter, with **answers and hints** (Appendix D), **chapter checklists** (Appendix C) and **reading paths by role** (Preface)
+- 🗂 **Templates:** [`templates/`](templates): editable Markdown and Word versions of every phase record
+- ✅ Graded practical questions in every chapter, real-world cases with sources, with **answers and hints** (Appendix D), **chapter checklists** (Appendix C) and **reading paths by role** (Preface)
 
 ## Contents
 
@@ -33,7 +34,7 @@ built on RAG) and **SYS-06** (SOC copilot).
 cd code
 python -m venv .venv && . .venv/bin/activate
 pip install pytest
-python -m pytest -q             # 48 passed
+python -m pytest -q             # 82 passed
 python -m aidlc.project         # project A
 python -m aidlc.project_hr      # project B
 ```
@@ -46,6 +47,13 @@ Rebuild the PDF (pandoc 3 and XeLaTeX with TikZ/tcolorbox): `make pdf`. The desi
 1. **The model proposes; code disposes.** No safety outcome depends on the model complying.
 2. **Unknown means worst.** Missing inputs, labels, answers and tests fail to their safe value.
 3. **A claim is not evidence.** A control counts when a test shows what it catches, bound to what ships.
+
+## About the author and how this book was made
+
+Written by **Kuldeep Tomar** ([LinkedIn](https://www.linkedin.com/in/REPLACE-WITH-HANDLE)). This book was written
+with substantial help from AI (Claude, by Anthropic) under the author's direction. AI-assisted work can contain
+mistakes: verify facts, dates and legal references against primary sources before relying on them. Recommendations
+and corrections are welcome through LinkedIn or a repository issue, and will be credited.
 
 ## Scope and honesty
 
