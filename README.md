@@ -57,10 +57,19 @@ Rebuild the PDF (pandoc 3 and XeLaTeX with TikZ/tcolorbox): `make pdf`. The desi
 
 ## About the author and how this book was made
 
-Written by **Kuldeep Tomar** ([LinkedIn](https://www.linkedin.com/in/REPLACE-WITH-HANDLE)). This book was written
-with substantial help from AI (Claude, by Anthropic) under the author's direction. AI-assisted work can contain
+Written by **Kuldeep Tomar** ([LinkedIn](https://www.linkedin.com/in/kuldeep-t-5b21316)). This book was written
+with substantial help from generative AI tools under the author's direction. AI-assisted work can contain
 mistakes: verify facts, dates and legal references against primary sources before relying on them. Recommendations
 and corrections are welcome through LinkedIn or a repository issue, and will be credited.
+
+## Trademarks and third-party material
+
+Product, company and service names are trademarks of their respective owners, used only for identification and for
+reporting and commentary on public events; no affiliation or endorsement is implied, and the book is vendor neutral.
+Real-world cases are summaries of the public sources cited with each case, with short attributed quotations.
+Standards, frameworks and regulations are referenced, not reproduced. The Apache License covers only the original
+text, figures and code here, not third-party works or the bundled fonts. If you believe any content infringes your
+rights, please open an issue or contact the author, and it will be reviewed promptly.
 
 ## Scope and honesty
 

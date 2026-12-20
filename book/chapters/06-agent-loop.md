@@ -280,8 +280,10 @@ for cve in findings:                                                           #
 To drive the same loop with a real model, adapt it to the `model(messages, offered) -> {"name", "args"} | None` shape. Only offered tools are sent; anything the model asks for still goes through the hooks.
 
 ```python
-import anthropic, json, os
-client, model_id = anthropic.Anthropic(), os.environ["TRIAGE_MODEL"]
+import json, os
+from your_provider_sdk import Client                     # placeholder: your provider's SDK
+client = Client(api_key=os.environ["VENDOR_API_KEY"])
+model_id = os.environ["TRIAGE_MODEL"]
 SPECS = {"lookup_cve":   {"cve_id": {"type": "string"}},
          "lookup_asset": {"asset_id": {"type": "string"}},
          "create_ticket": {"cve_id": {"type": "string"}, "asset_id": {"type": "string"},
@@ -300,7 +302,7 @@ def real_model(messages, offered):
     return None                                    # text means the model is done
 ```
 
-This adapter flattens the history into one message for brevity; a production adapter keeps proper `tool_use`/`tool_result` turns, as in Chapter 1. The hooks, ledger and completeness check are unchanged: they do not care which model is behind the callable. Check the current tool-use documentation for your SDK version.
+This adapter flattens the history into one message for brevity; a production adapter keeps proper `tool_use`/`tool_result` turns, as in Chapter 1. The hooks, ledger and completeness check are unchanged: they do not care which model is behind the callable. Adapt names to your provider's SDK and check its current tool-use documentation.
 :::
 
 ::: troubleshoot
@@ -380,6 +382,6 @@ _All links checked on 20 December 2026._
 
 - Fortune, "AI-powered coding tool wiped out a software company's database in 'catastrophic failure'", 23 July 2025 (fortune.com).
 - OWASP GenAI Security Project, *Top 10 for Agentic Applications* (genai.owasp.org).
-- Anthropic, *Claude Platform documentation*: tool use (platform.claude.com/docs).
+- Your model provider's API documentation: tool use.
 - Meta AI, "Agents Rule of Two: A Practical Approach to AI Agent Security", 2025 (ai.meta.com/blog/practical-ai-agent-security).
 - Debenedetti et al., "Defeating Prompt Injections by Design" (CaMeL), 2025 (arxiv.org/abs/2503.18813).

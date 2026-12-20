@@ -39,7 +39,7 @@ class FakeClient:
         self.calls += 1
         assert kw["tools"][0]["strict"] is True and kw["tool_choice"] == {"type": "auto"}
         if self.calls <= self.failures:
-            raise first_call.Transient("529 overloaded")
+            raise first_call.Transient("503 overloaded")
         return NS(content=self.blocks, usage=NS(input_tokens=1200, output_tokens=80))
 
 

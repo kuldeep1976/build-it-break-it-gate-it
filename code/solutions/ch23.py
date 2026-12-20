@@ -7,7 +7,7 @@ from aidlc import deploy
 DIGEST = "@sha256:" + "a" * 64
 
 BAD = {"services": [{"name": "hr-agent", "kind": "agent", "image": "registry.example/hr-agent:latest",
-                     "env": {"ANTHROPIC_API_KEY": "sk-ant-literal", "LOG_LEVEL": "info"},
+                     "env": {"VENDOR_API_KEY": "sk-XXXXXXXXXXXXXXXXXXXXXXXX", "LOG_LEVEL": "info"},
                      "workload_identity": "shared-svc", "entrypoint": "python agent.py", "egress": "all",
                      "calls_model": True, "model_route": "direct"}],
        "shared_identities": ["shared-svc"], "gateway": {}}

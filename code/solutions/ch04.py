@@ -41,7 +41,7 @@ class FakeClient:
     def create(self, **kw):
         self.calls += 1
         if self.calls <= self.fail:
-            raise first_call.Transient("529 overloaded")
+            raise first_call.Transient("503 overloaded")
         return _Msg(self.answer)
 
 
@@ -68,7 +68,7 @@ def q3_retry_schedule(fail: int, max_attempts: int = 3) -> dict:
     return {"outcome": outcome, "calls": client.calls, "sleeps": sleeps}
 
 
-SECRET_PATTERNS = {"anthropic_key": re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}"),
+SECRET_PATTERNS = {"vendor_api_key": re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}"),
                    "aws_access_key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
                    "private_key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")}
 

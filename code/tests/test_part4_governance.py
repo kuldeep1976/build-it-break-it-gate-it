@@ -48,9 +48,11 @@ def test_ch32_project_end_to_end():
 
 def test_ch33_live_adapter_refuses_without_pinned_model_or_key():
     with pytest.raises(live.NotConfigured, match="pinned"):
-        live.adapter_from_env({"ANTHROPIC_API_KEY": "x"})
+        live.adapter_from_env({"VENDOR_API_KEY": "x"})
     with pytest.raises(live.NotConfigured, match="key"):
         live.adapter_from_env({"TRIAGE_MODEL": "m"})
+    with pytest.raises(live.NotConfigured, match="factory"):           # vendor neutral: no SDK is assumed
+        live.adapter_from_env({"TRIAGE_MODEL": "m", "VENDOR_API_KEY": "x"})
     with pytest.raises(ValueError):
         live.run_manifest("m", b"d", 1, "v1")
     assert live.run_manifest("m", b"d", 3, "v1")["evidence"] == "live"

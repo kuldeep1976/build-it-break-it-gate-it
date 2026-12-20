@@ -4,7 +4,7 @@
 
 **Learning objective.** Set up a safe lab and make a real model call the way production code should: key from the environment, pinned model, schema-constrained output, a contract check in your own code, bounded retries on transient errors only, a timeout and a cost record. By the end of the chapter you should be able to read any team's first integration and spot, in minutes, the five mistakes that cause most early incidents.
 
-**Before you start.** Read Chapter 1 (tokens and tool calls). You need Python 3.11 or newer. The exercises run offline against a fake client; the optional real call needs an Anthropic API key with a spend limit.
+**Before you start.** Read Chapter 1 (tokens and tool calls). You need Python 3.11 or newer. The exercises run offline against a fake client; the optional real call needs an API key from your model provider, with a spend limit.
 
 **What you will build.** `triage_call`, a function that asks a model to triage one vulnerability finding and returns a structured decision with its token usage. You will test its retry behaviour without a network, add your own contract check on top of the provider's schema, write a secret scanner for the keys you are most likely to leak, and estimate a monthly bill.
 
@@ -56,8 +56,8 @@ All four are cheap to prevent on day one and expensive to fix once copied into t
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install anthropic pytest
-export ANTHROPIC_API_KEY=...        # spend-limited, project-scoped; never committed
+pip install pytest                  # plus your model provider's SDK for real calls
+export VENDOR_API_KEY=...           # spend-limited, project-scoped; never committed
 export TRIAGE_MODEL=...             # the exact model ID you evaluated; no default in code
 ```
 
@@ -74,7 +74,7 @@ Five habits make a lab safe:
 \begin{tikzpicture}[font=\sffamily\scriptsize]
   \node[ok] (vault) at (0,0.9) {Secret manager\\or keychain};
   \node[ok] (env) at (0,-0.4) {.env (ignored by Git)};
-  \node[bx] (proc) at (3.4,0.25) {Environment variable\\\tiny ANTHROPIC\_API\_KEY};
+  \node[bx] (proc) at (3.4,0.25) {Environment variable\\\tiny VENDOR\_API\_KEY};
   \node[dk] (cli) at (6.6,0.25) {API client};
   \node[bx] (api) at (9.6,0.25) {Provider API\\\tiny spend-limited key};
   \draw[ar] (vault) -- (proc); \draw[ar] (env) -- (proc); \draw[ar] (proc) -- (cli); \draw[ar] (cli) -- (api);
@@ -95,7 +95,7 @@ Figure: where an API key may and may not live. The key comes from a secret manag
 
 ### Anatomy of a request and a response
 
-A call to Anthropic's Messages API (other providers are similar) sends:
+A call to a typical Messages-style model API (providers differ in names, not in substance) sends:
 
 | Field | What it is | Production rule |
 |---|---|---|
@@ -131,7 +131,7 @@ TRIAGE_TOOL = {
 
 With `strict` set, the provider constrains the model's arguments to the schema. Two cautions apply:
 
-1. **Forcing a specific tool is not available on every model.** Anthropic's documentation (checked 20 December 2026) notes that some current models do not accept `tool_choice` values that force tool use. The example therefore uses `tool_choice: {"type": "auto"}`, a system instruction to call `record_triage` exactly once, and a code check that exactly one such call came back. Check the tool-use documentation for your model.
+1. **Forcing a specific tool is not available on every model.** Some providers and models do not accept `tool_choice` values that force tool use. The example therefore uses `tool_choice: {"type": "auto"}`, a system instruction to call `record_triage` exactly once, and a code check that exactly one such call came back. Check the tool-use documentation for your model.
 2. **A schema is the provider's promise; a contract check is yours.** A schema says the priority is one of four strings. It cannot say the CVE in the answer is the one you asked about, and a schema can be mistyped or relaxed in a later edit. So your code checks the decision again before using it. That is cheap, and it means a provider bug or a configuration mistake fails loudly.
 
 ::: tryit
@@ -145,7 +145,7 @@ Calls fail. The question is which failures to retry.
 | Failure | Typical signal | Retry? | Why |
 |---|---|---|---|
 | Rate limit | HTTP 429 | Yes, with backoff | Capacity returns in seconds |
-| Overloaded or server error | HTTP 5xx (Anthropic uses 529 for overload) | Yes, with backoff | Transient |
+| Overloaded or server error | HTTP 5xx (some providers use a dedicated overload status) | Yes, with backoff | Transient |
 | Timeout or connection reset | Client exception | Yes, with backoff | Transient |
 | Bad request | HTTP 400 | No | Your request is wrong; retrying repeats it |
 | Authentication or permission | HTTP 401/403 | No | Fix the key or permission |
@@ -194,7 +194,7 @@ Providers limit requests per minute and tokens per minute, per account and model
 
 $$\text{cost} = \frac{\text{input tokens}}{10^6} \times \text{input price} + \frac{\text{output tokens}}{10^6} \times \text{output price}$$
 
-Output tokens are typically several times more expensive than input tokens; on Anthropic's published list (checked 20 December 2026) they cost five times as much for each current Claude model. Two rules:
+Output tokens are typically several times more expensive than input tokens on major providers' published price lists (checked December 2026). Two rules:
 
 - **Prices are inputs, not constants.** Look them up for your exact model and pass them in; never hard-code them where they will silently go stale.
 - **Record usage for every call** (`usage.input_tokens`, `usage.output_tokens`), so cost is measured, not estimated.
@@ -238,7 +238,7 @@ ch04.q2_p0_rejected()
 ### Step 3: Scan for secrets and estimate cost
 
 ```python
-ch04.q4_find_secrets("aws_key = 'AKIAABCDEFGHIJKLMNOP'")   # ['aws_access_key']
+ch04.q4_find_secrets("aws_key = 'AKIAXXXXXXXXXXXXXXXX'")   # ['aws_access_key'] (masked example)
 ch04.q5_monthly_cost(findings_per_day=500, in_tok=1200, out_tok=250,
                      usd_in=3.0, usd_out=15.0)
 # 110.25
@@ -290,27 +290,23 @@ def triage_call(client, model: str, finding: dict, max_attempts: int = 3,
 7. Usage is returned with every decision, so cost can be recorded per call. The caller should still run its own contract check (`validate_decision` in `solutions/ch04.py`) before trusting the values.
 
 ::: realmodel
-To make the real call (synthetic data only; requires `ANTHROPIC_API_KEY` with a spend limit and `TRIAGE_MODEL` set to an exact model ID):
+To make the real call (synthetic data only; requires `VENDOR_API_KEY` with a spend limit and `TRIAGE_MODEL` set to an exact model ID). `make_client` is vendor neutral: you pass it your provider's client constructor. The calls use the Messages-style interface (`messages.create` with `tools`) that several provider SDKs share; adapt the import, class and method names to your provider's SDK, and check its current documentation.
 
 ```python
+from your_provider_sdk import Client                     # placeholder: your provider's SDK
 from aidlc.first_call import make_client, triage_call, cost_usd
-client, model = make_client()        # refuses to run without both variables
+client, model = make_client(factory=Client)              # refuses to run without both variables
 r = triage_call(client, model, {"cve_id": "CVE-2099-0001", "cvss": 9.8,
                                 "asset_tier": "critical",
                                 "description": "Heap overflow in the parser."})
 print(r["decision"], r["usage"], r["attempts"])
-
-# Count tokens before sending, for budgeting:
-n = client.messages.count_tokens(model=model,
-        messages=[{"role": "user", "content": "Triage CVE-2099-0001 (CVSS 9.8)."}])
-print(n.input_tokens)
 ```
 
-Expect a decision with priority `P1` and a short rationale, plus token counts. Then compute the cost with `cost_usd(r["usage"], price_in, price_out)` using today's price for your model. Method names follow Anthropic's documentation as checked on 20 December 2026; check the current docs for your SDK version.
+Expect a decision with priority `P1` and a short rationale, plus token counts. Then compute the cost with `cost_usd(r["usage"], price_in, price_out)` using today's price for your model. Most providers also offer a token-counting call for budgeting before you send.
 :::
 
 ::: troubleshoot
-- **`RuntimeError: set ANTHROPIC_API_KEY ... and TRIAGE_MODEL`**: intended. Both must be set in the same shell; there is deliberately no default model.
+- **`RuntimeError: set VENDOR_API_KEY ... and TRIAGE_MODEL`**: intended. Both must be set in the same shell; there is deliberately no default model.
 - **401 authentication error**: the key is wrong, revoked or from another workspace.
 - **404 not found**: the model ID is wrong or not available to your account; copy it from the provider's model list.
 - **400 mentioning `tool_choice`**: your model does not accept that value; use `auto` with the "exactly one call" check, as in the listing.
@@ -372,7 +368,7 @@ _Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design, **[P]
 1. **[P, 15 min]** Make one real call with synthetic data. Record the tokens and compute the cost from your model's current price.
 2. **[E, 10 min]** Change the schema's `enum` to allow `P0`, and make the fake client return it. What should your code do? Implement it.
 3. **[E, 10 min]** With `max_attempts=3`, how many calls and what sleeps happen when the service fails twice? Five times? Check with `q3_retry_schedule`.
-4. **[E, 15 min]** Write a scanner that finds an Anthropic-style key, an AWS access key ID and a private-key header in a text. Then write the `.gitignore` lines and pre-commit rule that keep your key out of the repository.
+4. **[E, 15 min]** Write a scanner that finds a vendor API key of the form `sk-...`, an AWS access key ID and a private-key header in a text. Then write the `.gitignore` lines and pre-commit rule that keep your key out of the repository.
 5. **[E, 10 min]** Estimate the monthly cost of triaging 500 findings a day at 1,200 input and 250 output tokens each, using current prices. Which lever reduces cost most?
 6. **[C, 5 min]** Why must a malformed answer never be retried until it looks right? Connect your answer to Chapter 18.
 7. **[D, 15 min]** Write the logging specification for this call: the fields you log, the fields you never log, and where content goes if an investigation needs it.
@@ -381,7 +377,7 @@ _Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design, **[P]
 
 _All links checked on 20 December 2026._
 
-- Anthropic, *Claude Platform documentation*: Messages API, tool use and structured outputs, errors, rate limits, token counting and pricing (platform.claude.com/docs).
+- Your model provider's API documentation: messages, tool use and structured outputs, errors, rate limits, token counting and pricing.
 - GitGuardian, *The State of Secrets Sprawl 2026* (blog.gitguardian.com).
 - GitHub Docs, *About secret scanning* and *push protection* (docs.github.com).
 - OWASP, *Secrets Management Cheat Sheet* (cheatsheetseries.owasp.org).

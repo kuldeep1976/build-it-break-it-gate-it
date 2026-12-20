@@ -23,7 +23,7 @@ def q3_outbound() -> dict:
     minimise.outbound(ok)
     for name, payload in {"extra_field": {**ok, "hostname": "pay-core-01"},
                           "hostname_in_text": {**ok, "description": "see pay-core-01.corp.internal"},
-                          "aws_key_in_text": {**ok, "description": "key AKIAABCDEFGHIJKLMNOP"}}.items():
+                          "aws_key_in_text": {**ok, "description": "key AKIAXXXXXXXXXXXXXXXX"}}.items():
         try:
             minimise.outbound(payload)
             results[name] = "sent"

@@ -31,7 +31,7 @@
 :::
 
 ::: realworld
-**Two thousand people, eight models, two and a half days.** In August 2023, at the DEF CON 31 conference in Las Vegas, the AI Village, Humane Intelligence and SeedAI ran the Generative Red Team Challenge, then the largest public red-teaming exercise of large language models. Over two and a half days, 2,244 participants, including 220 community-college students, worked through 21 challenges in 50-minute sessions, exchanging 164,208 messages in 17,469 conversations with models from Anthropic, Cohere, Google, Hugging Face, Meta, NVIDIA, OpenAI and Stability AI, with Microsoft participating and a testing platform built by Scale AI. The challenges were built around the White House's Blueprint for an AI Bill of Rights, and NIST and the National Science Foundation were among the partners. The organisers planned to give scrubbed data to researchers, publish findings, and release the full dataset publicly.
+**Two thousand people, eight models, two and a half days.** In August 2023, at the DEF CON 31 conference in Las Vegas, the AI Village, Humane Intelligence and SeedAI ran the Generative Red Team Challenge, then the largest public red-teaming exercise of large language models. Over two and a half days, 2,244 participants, including 220 community-college students, worked through 21 challenges in 50-minute sessions, exchanging 164,208 messages in 17,469 conversations with models from eight leading AI developers and a purpose-built testing platform. The challenges were built around the White House's Blueprint for an AI Bill of Rights, and NIST and the National Science Foundation were among the partners. The organisers planned to give scrubbed data to researchers, publish findings, and release the full dataset publicly.
 
 What made it useful was not any single clever attack. It was scale, a defined set of challenges scored consistently, and data kept for analysis. The same three ingredients make an enterprise red team useful: breadth, consistent scoring and a record.
 
@@ -251,7 +251,7 @@ _Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design, **[P]
 _All links checked on 20 December 2026._
 
 - AI Village, "Generative Red Team Recap", 2023 (aivillage.org); Business Wire release, 29 August 2023.
-- Ganguli et al., "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned", Anthropic, 2022 (arxiv.org/abs/2209.07858).
+- Ganguli et al., "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned", 2022 (arxiv.org/abs/2209.07858).
 - Microsoft, *PyRIT* (github.com/Azure/PyRIT); NVIDIA, *garak* (github.com/NVIDIA/garak); *promptfoo* red-teaming documentation (promptfoo.dev).
 - OWASP GenAI Security Project, *GenAI Red Teaming Guide* (genai.owasp.org).
 - NIST, *AI RMF 1.0*, MEASURE 2.7 (nist.gov).

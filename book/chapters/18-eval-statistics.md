@@ -312,4 +312,4 @@ _All links checked on 20 December 2026._
 - Wong et al., "External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients", *JAMA Internal Medicine*, 2021 (pmc.ncbi.nlm.nih.gov/articles/PMC8218233).
 - Clopper, C. J. and Pearson, E. S., "The use of confidence or fiducial limits illustrated in the case of the binomial", *Biometrika*, 1934.
 - Brown, Cai and DasGupta, "Interval Estimation for a Binomial Proportion", *Statistical Science*, 2001.
-- Miller, E., "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations", Anthropic, 2024 (arxiv.org/abs/2411.00640).
+- Miller, E., "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations", 2024 (arxiv.org/abs/2411.00640).

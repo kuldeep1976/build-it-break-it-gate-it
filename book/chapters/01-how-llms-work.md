@@ -70,13 +70,13 @@ Tokens matter to you for practical reasons:
 
 | Where tokens show up | Why you care |
 |---|---|
-| **Pricing** | Providers charge per million input tokens and per million output tokens. On Anthropic's published price list (checked 20 December 2026), output tokens cost five times as much as input tokens for each current Claude model |
+| **Pricing** | Providers charge per million input tokens and per million output tokens, and on major providers' published price lists (checked December 2026) output tokens cost several times as much as input tokens |
 | **Context limits** | Each model accepts a maximum number of tokens per request (its context window). Exceed it and the request fails, or older content has to be dropped |
 | **Rate limits** | Accounts are limited in tokens per minute as well as requests per minute |
 | **Latency** | Output is generated one token at a time, so long answers take longer |
 | **Security budgets** | A looping agent burns tokens. A token budget is a denial-of-wallet control (Chapter 23) |
 
-Token counts also differ between models: Anthropic notes that its newer tokenizer produces roughly 30% more tokens for the same text than its earlier one (pricing documentation, checked 20 December 2026). Always use the provider's token-counting tool for the exact model when a budget matters. The rule of thumb is for estimating, not for enforcing.
+Token counts also differ between models and tokenizer versions: a newer tokenizer can produce noticeably more tokens for the same text. Always use the provider's token-counting tool for the exact model when a budget matters. The rule of thumb is for estimating, not for enforcing.
 
 ::: tryit
 In the `code/` folder run `python -c "from aidlc.llm_basics import approx_tokens; print(approx_tokens(open('../README.md').read()))"`. Is the README a few hundred tokens or a few thousand? Multiply by your model's input price to see what one request containing it would cost.
@@ -400,17 +400,15 @@ def run_tool_loop(model, tools: dict, user_message: str, max_turns: int = 5) -> 
 8. Reaching the limit is recorded, never silent. Chapter 6 turns this into escalation.
 
 ::: realmodel
-The same ideas with the real API (Python SDK `anthropic`; requires a spend-limited key in `ANTHROPIC_API_KEY` and an explicit model ID). Synthetic data only.
+The same ideas with a real model API. Requires your model provider's Python SDK, a spend-limited key in `VENDOR_API_KEY` and an explicit model ID. Synthetic data only. The calls use the Messages-style interface (`messages.create` with `tools`) that several provider SDKs share; adapt the import, class and method names to your provider's SDK, and check its current documentation.
 
 ```python
-import anthropic, os
-client = anthropic.Anthropic()                          # reads ANTHROPIC_API_KEY
+import os
+from your_provider_sdk import Client                    # placeholder: your provider's SDK
+client = Client(api_key=os.environ["VENDOR_API_KEY"])
 model = os.environ["TRIAGE_MODEL"]                      # pin the exact model you evaluated
 
-# 1. Count tokens before you send (token-counting endpoint)
-n = client.messages.count_tokens(model=model, system="You triage vulnerabilities.",
-        messages=[{"role": "user", "content": "Triage CVE-2099-0001 (CVSS 9.8)."}])
-print(n.input_tokens)
+# 1. Count tokens before you send (most providers offer a token-counting call)
 
 # 2. Offer one tool and see the model *request* it
 tools = [{"name": "lookup_cve", "description": "Look up a CVE's CVSS score.",
@@ -422,13 +420,13 @@ for block in msg.content:
     print(block.type, getattr(block, "name", ""), getattr(block, "input", ""))
 ```
 
-Expect a `tool_use` block naming `lookup_cve`. Nothing has been looked up: your code would now run the function and send a `tool_result` back. Method names follow Anthropic's documentation as checked on 20 December 2026; check the current docs for your SDK version.
+Expect a tool-use block naming `lookup_cve`. Nothing has been looked up: your code would now run the function and send the tool result back.
 :::
 
 ::: troubleshoot
 - **`ModuleNotFoundError: No module named 'aidlc'`**: run commands from the `code/` folder with your virtual environment activated (Appendix A).
 - **Your sampling counts differ from the book's**: they depend on the random seed. Use `random.Random(7)` to reproduce them exactly; any seed shows the same pattern.
-- **Real-model sidebar returns 401**: the key is missing or wrong; check `echo $ANTHROPIC_API_KEY` is set in the same shell.
+- **Real-model sidebar returns 401**: the key is missing or wrong; check `echo $VENDOR_API_KEY` is set in the same shell.
 - **404 or "model not found"**: use an exact model ID from the provider's model list.
 - **429**: you hit a rate limit; wait and retry with backoff (Chapter 4).
 - **Retrieval returns 0.0 for everything**: expected with the toy embedder when the question shares no words with the documents (see the "Try it" above).
@@ -495,7 +493,7 @@ _Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design. Worke
 
 _All links checked on 20 December 2026._
 
-- Anthropic, *Claude Platform documentation*: messages, tool use, token counting and pricing (platform.claude.com/docs).
+- Your model provider's API documentation: messages, tool use, token counting and pricing.
 - British Columbia Civil Resolution Tribunal, *Moffatt v. Air Canada*, 2024 BCCRT 149 (decisions.civilresolutionbc.ca).
 - OWASP GenAI Security Project, *Top 10 for LLM Applications* and *Top 10 for Agentic Applications* (genai.owasp.org).
 - NIST, *AI Risk Management Framework (AI RMF 1.0)*, especially the MAP function (nist.gov/itl/ai-risk-management-framework).

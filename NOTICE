@@ -6,3 +6,8 @@ All examples use synthetic data only (CVE-2099-* identifiers, AST-* assets, fict
 
 The fonts in book/fonts/ are third-party works under their own licences (SIL Open Font License 1.1 for
 Crimson Text and Fira Sans; the DejaVu fonts licence). They are not covered by the Apache License.
+
+Product, company and service names mentioned are trademarks of their respective owners, used for identification and
+commentary only; no affiliation or endorsement is implied. Real-world cases summarise the public sources cited with
+each case. Standards, frameworks and regulations are referenced, not reproduced. The Apache License does not grant
+rights in third-party works that are quoted, cited or referenced.

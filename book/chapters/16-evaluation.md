@@ -266,4 +266,4 @@ _All links checked on 20 December 2026._
 - NPR, "Google shares drop \$100 billion after its new AI chatbot makes a mistake", 9 February 2023 (npr.org).
 - NIST, *AI RMF 1.0*, MEASURE function, and the *AI RMF Playbook* (nist.gov/itl/ai-risk-management-framework).
 - Liang et al., "Holistic Evaluation of Language Models" (HELM), 2022 (arxiv.org/abs/2211.09110).
-- Anthropic, *Claude Platform documentation*: "Define success criteria and build evaluations" (platform.claude.com/docs).
+- Your model provider's guidance on defining success criteria and building evaluations.

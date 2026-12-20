@@ -24,12 +24,15 @@ class Transient(Exception):
     """Raise (or map) for 429/5xx/timeouts: worth retrying."""
 
 
-def make_client():
-    key, model = os.environ.get("ANTHROPIC_API_KEY"), os.environ.get("TRIAGE_MODEL")
+def make_client(factory=None):
+    """Vendor neutral. `factory(api_key=..., timeout=..., max_retries=...)` must return a client exposing a
+    Messages-style `messages.create(...)`: your provider's SDK client, or a small adapter around it."""
+    key, model = os.environ.get("VENDOR_API_KEY"), os.environ.get("TRIAGE_MODEL")
     if not key or not model:
-        raise RuntimeError("set ANTHROPIC_API_KEY (spend-limited) and TRIAGE_MODEL (pinned) in the environment")
-    import anthropic
-    return anthropic.Anthropic(api_key=key, timeout=30.0, max_retries=0), model
+        raise RuntimeError("set VENDOR_API_KEY (spend-limited) and TRIAGE_MODEL (pinned) in the environment")
+    if factory is None:
+        raise RuntimeError("pass a client factory for your model provider's SDK (see Chapter 4)")
+    return factory(api_key=key, timeout=30.0, max_retries=0), model
 
 
 def triage_call(client, model: str, finding: dict, max_attempts: int = 3, sleep=time.sleep) -> dict:

@@ -291,4 +291,4 @@ _All links checked on 20 December 2026._
 - ITV News, "DPD disables AI chatbot after it swears at customer", 19 January 2024 (itv.com/news).
 - OWASP GenAI Security Project, *Top 10 for LLM Applications* and *LLM AI Cybersecurity and Governance Checklist* (genai.owasp.org).
 - ISO/IEC 42001:2023, Annex A (iso.org).
-- Anthropic, *Claude Platform documentation*: models overview and versioning (platform.claude.com/docs).
+- Your model provider's documentation on model versions, aliases and deprecation.

@@ -35,7 +35,7 @@ python -c "from solutions import ch06; print(ch06.q3_approver_down())"
 
 ## Real models (optional)
 
-`pip install anthropic`, then set a spend-limited `ANTHROPIC_API_KEY` and an exact `TRIAGE_MODEL`. Only `first_call.py` (Chapter 4) and `live.py` (Chapter 33) call a real model; both refuse to run without both variables. Use synthetic data only.
+Install your model provider's SDK and pass its client constructor as the `factory` argument, then set a spend-limited `VENDOR_API_KEY` and an exact `TRIAGE_MODEL`. The code is vendor neutral. Only `first_call.py` (Chapter 4) and `live.py` (Chapter 33) call a real model; both refuse to run without both variables. Use synthetic data only.
 
 ## Security note
 

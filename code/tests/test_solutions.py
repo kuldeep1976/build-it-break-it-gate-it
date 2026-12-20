@@ -52,8 +52,8 @@ def test_ch04():
     assert ch04.q2_p0_rejected().startswith("rejected")
     assert ch04.q3_retry_schedule(2) == {"outcome": "ok", "calls": 3, "sleeps": [2, 4]}
     assert ch04.q3_retry_schedule(5) == {"outcome": "raised", "calls": 3, "sleeps": [2, 4]}
-    assert ch04.q4_find_secrets("x sk-ant-api03-abcdefghijklmnopqrstuvwxyz AKIAABCDEFGHIJKLMNOP") == \
-        ["anthropic_key", "aws_access_key"]
+    assert ch04.q4_find_secrets("x sk-XXXXXXXXXXXXXXXXXXXXXXXX AKIAXXXXXXXXXXXXXXXX") == \
+        ["aws_access_key", "vendor_api_key"]
     assert ch04.q4_find_secrets("nothing here") == []
     assert ch04.q5_monthly_cost(500, 1200, 250, 3.0, 15.0) == 110.25
 

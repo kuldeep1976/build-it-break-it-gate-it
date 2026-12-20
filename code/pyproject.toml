@@ -8,7 +8,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest"]
-live = ["anthropic"]
+live = []   # install your model provider's SDK yourself (vendor neutral)
 
 [tool.pytest.ini_options]
 addopts = "-p no:cacheprovider"

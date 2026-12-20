@@ -4,7 +4,7 @@ _This is the next chapter in the learning journey. It is written as a plan, a ha
 
 **Learning objective.** Plan and run the first attested evaluation against a live model, so that the release gate can return a real decision for the first time, and find out which conclusions from the mock-model chapters survive contact with a real model. By the end of the chapter you should be able to set up a live-evaluation job that is safe (spend-limited, synthetic, isolated), honest (pre-registered predictions, every attempt ledgered) and auditable (attested and bound to the commit).
 
-**Before you start.** Read Chapters 4 (real calls), 16–19 (evaluation, statistics, evidence) and 31 (evidence pipeline). You will need an Anthropic API key with a spend limit to run the harness; without one, it refuses to run, which is itself tested.
+**Before you start.** Read Chapters 4 (real calls), 16–19 (evaluation, statistics, evidence) and 31 (evidence pipeline). You will need an API key from your model provider, with a spend limit, and its SDK to run the harness; without one, it refuses to run, which is itself tested.
 
 **What you will build.** A live run plan, a pre-registration of predictions, the run manifest the evidence gate binds to, and a CI workflow for the live job that keeps the key away from untrusted code.
 
@@ -106,8 +106,8 @@ $ python -m aidlc.live
 ```
 
 ```python
-def adapter_from_env(env=os.environ):
-    model, key = env.get("TRIAGE_MODEL"), env.get("ANTHROPIC_API_KEY")
+def adapter_from_env(env=os.environ, factory=None):     # factory: your provider's client
+    model, key = env.get("TRIAGE_MODEL"), env.get("VENDOR_API_KEY")
     if not model:                                                              # (1)
         raise NotConfigured("TRIAGE_MODEL must be pinned explicitly (no default: ...)")
     if not key:
@@ -145,7 +145,7 @@ jobs:
       - run: pip install --require-hashes -r code/requirements-live.lock
       - run: python -m aidlc.live_run --manifest out/manifest.json
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          VENDOR_API_KEY: ${{ secrets.VENDOR_API_KEY }}
           TRIAGE_MODEL: ${{ vars.TRIAGE_MODEL }}
           JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
 ```
@@ -201,6 +201,6 @@ _Labels: **[C]** concept check, **[E]** hands-on exercise, **[D]** design, **[P]
 
 _All links checked on 20 December 2026._
 
-- Anthropic, *Claude Platform documentation*: pricing, rate limits and evaluation guidance (platform.claude.com/docs).
+- Your model provider's documentation on pricing, rate limits and evaluation.
 - GitHub Docs, *Using environments for deployment* and *Security hardening for GitHub Actions* (docs.github.com).
 - Nosek et al., "The preregistration revolution", *PNAS*, 2018.

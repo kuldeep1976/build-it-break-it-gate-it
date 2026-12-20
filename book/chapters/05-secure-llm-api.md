@@ -281,13 +281,14 @@ def triage(f: Finding, model: Callable[[str], str], audit: Audit) -> Decision:
 7. Every decision, including fail-closed ones, is logged with its source and the nonce used, so you can later count rescues and reconstruct the prompt's framing.
 
 ::: realmodel
-To run the same step with a real model, adapt Chapter 4's client into the `model(prompt) -> str` shape that `triage` expects (synthetic data only; `ANTHROPIC_API_KEY` and `TRIAGE_MODEL` set):
+To run the same step with a real model, adapt Chapter 4's client into the `model(prompt) -> str` shape that `triage` expects (synthetic data only; `VENDOR_API_KEY` and `TRIAGE_MODEL` set). The calls use the Messages-style interface (`messages.create` with `tools`) that several provider SDKs share; adapt the import, class and method names to your provider's SDK, and check its current documentation.
 
 ```python
 import json
+from your_provider_sdk import Client                     # placeholder: your provider's SDK
 from aidlc.first_call import make_client, TRIAGE_TOOL
 
-client, model_id = make_client()
+client, model_id = make_client(factory=Client)
 
 def real_model(prompt: str) -> str:
     msg = client.messages.create(model=model_id, max_tokens=400, tools=[TRIAGE_TOOL],

@@ -13,17 +13,16 @@ class NotConfigured(RuntimeError):
     pass
 
 
-def adapter_from_env(env=os.environ):
-    model, key = env.get("TRIAGE_MODEL"), env.get("ANTHROPIC_API_KEY")
+def adapter_from_env(env=os.environ, factory=None):
+    """Vendor neutral: `factory(api_key=...)` returns a client with a Messages-style `messages.create(...)`."""
+    model, key = env.get("TRIAGE_MODEL"), env.get("VENDOR_API_KEY")
     if not model:
         raise NotConfigured("TRIAGE_MODEL must be pinned explicitly (no default: model changes go through the gate)")
     if not key:
         raise NotConfigured("no API key in the environment; live evidence cannot be produced")
-    try:
-        import anthropic                                  # optional dependency, only for live runs
-    except ImportError as e:
-        raise NotConfigured("pip install anthropic for live runs") from e
-    client = anthropic.Anthropic(api_key=key)
+    if factory is None:
+        raise NotConfigured("supply a client factory for your model provider's SDK; live evidence cannot be produced")
+    client = factory(api_key=key)
 
     def call(prompt: str) -> str:
         msg = client.messages.create(model=model, max_tokens=400, messages=[{"role": "user", "content": prompt}])

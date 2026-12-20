@@ -255,4 +255,4 @@ _All links checked on 20 December 2026._
 - Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023 (arxiv.org/abs/2306.05685).
 - Liu et al., "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment", 2023 (arxiv.org/abs/2303.16634).
 - Cohen, J., "A Coefficient of Agreement for Nominal Scales", *Educational and Psychological Measurement*, 1960.
-- Anthropic, *Claude Platform documentation*: building evaluations and grading with models (platform.claude.com/docs).
+- Your model provider's guidance on building evaluations and grading with models.

@@ -299,4 +299,4 @@ _All links checked on 20 December 2026._
 - NPR, "Zillow will stop buying and renovating homes and cut 25% of its workforce", 3 November 2021 (npr.org).
 - Sculley et al., "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015 (papers.nips.cc).
 - ISO/IEC 42001:2023, clauses 9 and 10 (iso.org).
-- Anthropic, *Model deprecations* documentation (platform.claude.com/docs).
+- Your model provider's model deprecation schedule and policy.
