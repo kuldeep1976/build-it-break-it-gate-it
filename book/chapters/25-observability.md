@@ -48,15 +48,12 @@ A run is a **tree of spans**:
 ```{=latex}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\scriptsize]
-  \node[dk,text width=9.2cm,align=left] (run) at (4.6,1.8) {agent.run \hfill\tiny run\_id, agent\_id, user (subject hash)};
-  \node[bx,text width=4.2cm,align=left] (m1) at (2.1,0.8) {gen\_ai.chat \hfill\tiny model, tokens, prompt hash};
-  \node[ok,text width=4.6cm,align=left] (t1) at (7.1,0.8) {tool.call lookup\_cve \hfill\tiny H1 allow};
-  \node[bx,text width=4.2cm,align=left] (m2) at (2.1,-0.2) {gen\_ai.chat \hfill\tiny model, tokens};
-  \node[ok,text width=4.6cm,align=left] (t2) at (7.1,-0.2) {tool.call create\_ticket \hfill\tiny H5b, floor P1};
-  \node[hl,text width=4.6cm,align=left] (ap) at (7.1,-1.2) {approval \hfill\tiny approver, credential id};
-  \draw[navy!50] (0.0,1.5) |- (m1.west); \draw[navy!50] (0.0,1.5) |- (m2.west);
-  \draw[navy!50] (4.85,1.5) |- (t1.west); \draw[navy!50] (4.85,1.5) |- (t2.west);
-  \draw[navy!50] (5.0,-0.5) |- (ap.west);
+  \node[dk,text width=9.6cm,align=left,anchor=west] at (0,2.0) {agent.run \quad\tiny run\_id, agent\_id, user (subject hash)};
+  \node[bx,text width=8.8cm,align=left,anchor=west] at (0.8,1.1) {gen\_ai.chat \quad\tiny model, tokens, prompt hash + length};
+  \node[ok,text width=8.8cm,align=left,anchor=west] at (0.8,0.3) {tool.call lookup\_cve \quad\tiny hook H1 allow, args hash};
+  \node[bx,text width=8.8cm,align=left,anchor=west] at (0.8,-0.5) {gen\_ai.chat \quad\tiny model, tokens};
+  \node[ok,text width=8.8cm,align=left,anchor=west] at (0.8,-1.3) {tool.call create\_ticket \quad\tiny hook H5b, floor P1};
+  \node[hl,text width=8.0cm,align=left,anchor=west] at (1.6,-2.1) {approval \quad\tiny approver, credential id};
 \end{tikzpicture}
 \end{center}
 ```
