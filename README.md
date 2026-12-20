@@ -14,6 +14,13 @@ code can check.
 - 🗂 **Templates:** [`templates/`](templates): editable Markdown and Word versions of every phase record
 - ✅ Graded practical questions in every chapter, real-world cases with sources, with **answers and hints** (Appendix D), **chapter checklists** (Appendix C) and **reading paths by role** (Preface)
 
+## Start here
+
+1. **[Getting started](docs/GETTING_STARTED.md)**: install, run the tests and do your first exercise in about 15 minutes.
+2. **[Learning path](docs/LEARNING_PATH.md)**: an eight-week plan, reading paths by role, and a map from every chapter to its code, solutions and templates.
+3. **[The book (PDF)](dist/build-it-break-it-gate-it.pdf)**: read alongside the code.
+4. Stuck or found a mistake? Open an issue ([contributing guide](CONTRIBUTING.md)).
+
 ## Contents
 
 | Part | Chapters |
