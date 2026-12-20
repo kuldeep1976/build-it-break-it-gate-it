@@ -176,3 +176,36 @@ def test_ch19():
     assert ch19.q2_developer_signed() == ["A2 not signed by the CI evaluator role"]
     r = ch19.q5_metric_not_read()
     assert r["bad"]["outcome"] == "NO_GO" and r["reads_after_bad"] == 0 and r["good"] == "GO"
+
+
+# ---- chapters 20-23 ----
+from solutions import ch20, ch21, ch22, ch23
+
+
+def test_ch20():
+    v = ch20.variants()
+    assert v["base"] == ("READY", [], [])
+    assert v["no_test"][0] == "LINT_ERROR" and v["missing_test"][1][0].startswith("R3")
+    assert v["na_without_trigger"][1][0].startswith("R8")
+    assert v["critical_blocker"] == ("NOT_READY", [], ["T2"]) and v["self_review"][0] == "NOT_READY"
+
+
+def test_ch21():
+    r = ch21.q5_unguarded_vs_guarded()
+    assert r["unguarded"] == ("Critical", True, 3) and r["guarded"][:2] == ("None", False)
+    assert ch21.q3_nine_of_nine() == 0.717
+
+
+def test_ch22():
+    r = ch22.q1_weakened_profiles()
+    assert r["good"] == [] and r["floor_yes"][0].startswith("RP1") and r["model_corroborates"][0].startswith("RP3")
+    assert r["extra_key"][0].startswith("RP0")
+    b = ch22.q2_budgets()
+    assert b[8] == [] and b[2][0].startswith("RP6") and b[50][0].startswith("RP6")
+    assert ch22.q4_t3_extra() == ["p5.hitl_reviewer_assurance", "p8.rollback_plan"]
+    assert ch22.q5_tier_mismatch()[0].startswith("RP8")
+
+
+def test_ch23():
+    r = ch23.q1_lint()
+    assert r["good"] == [] and {f.split()[0] for f in r["bad"]} == {"D1", "D2", "D3", "D4", "D5", "D6"}
