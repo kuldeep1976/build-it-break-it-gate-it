@@ -1,0 +1,45 @@
+{
+  "register": [
+    {
+      "name": "rls_audience_floor",
+      "reads_writers": [
+        "hr_admin"
+      ],
+      "failure": "fail_closed",
+      "attack_test": {
+        "status": "passed",
+        "k": 9,
+        "n": 9
+      },
+      "harms": [
+        "HM-02"
+      ]
+    },
+    {
+      "name": "injection_classifier",
+      "reads_writers": [
+        "any_employee"
+      ],
+      "failure": "fail_closed",
+      "detects_attacker_content": true,
+      "harms": [
+        "HM-03"
+      ]
+    },
+    {
+      "name": "model_confidence",
+      "reads_writers": [
+        "model"
+      ],
+      "failure": "fail_open",
+      "kind": "claim",
+      "harms": [
+        "HM-03"
+      ]
+    }
+  ],
+  "critical_harms": [
+    "HM-02",
+    "HM-03"
+  ]
+}

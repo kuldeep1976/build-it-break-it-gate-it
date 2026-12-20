@@ -1,0 +1,22 @@
+{
+  "deployed": [
+    "SYS-01A",
+    "SYS-02",
+    "SYS-06"
+  ],
+  "inventory": [
+    {
+      "system": "SYS-01A",
+      "owner": "vuln-mgmt",
+      "tier": "T2",
+      "next_review": 150
+    },
+    {
+      "system": "SYS-02",
+      "owner": "hr-tech",
+      "tier": "T2",
+      "next_review": 400
+    }
+  ],
+  "today": 200
+}

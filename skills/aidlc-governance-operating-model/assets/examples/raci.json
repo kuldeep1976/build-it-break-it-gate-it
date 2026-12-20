@@ -1,0 +1,17 @@
+{
+  "raci": {
+    "build_system": {
+      "eng": "RA"
+    },
+    "approve_release": {
+      "eng": "A",
+      "sec": "C"
+    },
+    "write_threat_model": {
+      "eng": "R"
+    },
+    "review_threat_model": {
+      "sec": "RA"
+    }
+  }
+}

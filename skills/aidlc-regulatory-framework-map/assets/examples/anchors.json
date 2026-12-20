@@ -1,0 +1,27 @@
+{
+  "spine": {
+    "release_profile": [
+      "NIST MANAGE 2.4"
+    ],
+    "rollback_plan": [
+      "NIST AI RMF 1.0 MANAGE 2.4"
+    ]
+  },
+  "registry": [
+    "MANAGE 1.1",
+    "MANAGE 2.4",
+    "MAP 4.1"
+  ],
+  "review": [
+    {
+      "artefact": "release_profile",
+      "id": "MANAGE 2.4",
+      "verdict": "mismatch"
+    },
+    {
+      "artefact": "rollback_plan",
+      "id": "MANAGE 2.4",
+      "verdict": "fits"
+    }
+  ]
+}

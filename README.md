@@ -12,6 +12,7 @@ code can check.
 - 🧪 **Code:** [`code/`](code): one runnable module per chapter, worked solutions in `code/solutions/`, 82 tests, Python 3.11+, no network or API key needed
 - 🛠 **Projects:** `python -m aidlc.project` (triage agent) and `python -m aidlc.project_hr` (HR RAG assistant)
 - 🗂 **Templates:** [`templates/`](templates): editable Markdown and Word versions of every phase record
+- 🤖 **Claude skills:** [`skills/`](skills): six AIDLC skills (architecture and identity, guardrails, evaluation, threat model, regulatory map, governance) that run the book's checks on your own systems; see the [skills wiki](wiki/Home.md)
 - ✅ Graded practical questions in every chapter, real-world cases with sources, with **answers and hints** (Appendix D), **chapter checklists** (Appendix C) and **reading paths by role** (Preface)
 
 ## Start here
@@ -19,7 +20,8 @@ code can check.
 1. **[Getting started](docs/GETTING_STARTED.md)**: install, run the tests and do your first exercise in about 15 minutes.
 2. **[Learning path](docs/LEARNING_PATH.md)**: an eight-week plan, reading paths by role, and a map from every chapter to its code, solutions and templates.
 3. **[The book (PDF)](dist/build-it-break-it-gate-it.pdf)**: read alongside the code.
-4. Stuck or found a mistake? Open an issue ([contributing guide](CONTRIBUTING.md)).
+4. **[Skills wiki](wiki/Home.md)**: use the book's checks through Claude, or from the command line.
+5. Stuck or found a mistake? Open an issue ([contributing guide](CONTRIBUTING.md)).
 
 ## Contents
 

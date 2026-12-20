@@ -1,0 +1,38 @@
+{
+  "tools": [
+    {
+      "name": "read_web",
+      "kind": "read",
+      "scope": "web:read",
+      "untrusted": true
+    },
+    {
+      "name": "read_crm",
+      "kind": "read",
+      "scope": "crm:read",
+      "sensitive": true
+    },
+    {
+      "name": "send_email",
+      "kind": "external",
+      "scope": "mail:send"
+    }
+  ],
+  "agents": [
+    {
+      "id": "sales-agent",
+      "tools": [
+        "read_web",
+        "read_crm",
+        "send_email"
+      ],
+      "grants": [
+        "web:read",
+        "crm:read",
+        "mail:send",
+        "crm:write"
+      ],
+      "identity_issuer": "repo_yaml"
+    }
+  ]
+}

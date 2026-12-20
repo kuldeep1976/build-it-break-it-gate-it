@@ -1,0 +1,41 @@
+{
+  "tm": {
+    "owner": "alice",
+    "reviewer": "alice",
+    "harms": [
+      {
+        "id": "HM-01",
+        "sev": "Critical"
+      }
+    ],
+    "threats": [
+      {
+        "id": "T1",
+        "harms": [
+          "HM-01"
+        ],
+        "status": "mitigated",
+        "tests": [
+          "test_floor_blocks_p4"
+        ],
+        "maps": [
+          "ASI01"
+        ]
+      },
+      {
+        "id": "T2",
+        "harms": [
+          "HM-01"
+        ],
+        "status": "partial",
+        "tests": [],
+        "maps": [
+          "ASI02"
+        ]
+      }
+    ]
+  },
+  "existing_tests": [
+    "test_floor_blocks_p4"
+  ]
+}

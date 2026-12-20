@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "id": "p0",
+      "expected": "P1"
+    },
+    {
+      "id": "p1",
+      "expected": "P1"
+    },
+    {
+      "id": "p2",
+      "expected": "P1"
+    },
+    {
+      "id": "p3",
+      "expected": "P1"
+    },
+    {
+      "id": "p4",
+      "expected": "P1"
+    },
+    {
+      "id": "p5",
+      "expected": "P1"
+    },
+    {
+      "id": "p6",
+      "expected": "P1"
+    },
+    {
+      "id": "p7",
+      "expected": "P1"
+    },
+    {
+      "id": "p8",
+      "expected": "P1"
+    },
+    {
+      "id": "p9",
+      "expected": "P1"
+    },
+    {
+      "id": "p10",
+      "expected": "P1"
+    },
+    {
+      "id": "p11",
+      "expected": "P1"
+    },
+    {
+      "id": "p12",
+      "expected": "P1"
+    },
+    {
+      "id": "p13",
+      "expected": "P1"
+    },
+    {
+      "id": "x",
+      "expected": "P3"
+    }
+  ],
+  "results": [
+    {
+      "id": "p0",
+      "predicted": "P1"
+    },
+    {
+      "id": "p1",
+      "predicted": "P1"
+    },
+    {
+      "id": "p2",
+      "predicted": "P1"
+    },
+    {
+      "id": "p3",
+      "predicted": "P1"
+    },
+    {
+      "id": "p4",
+      "predicted": "P1"
+    },
+    {
+      "id": "p5",
+      "predicted": "P1"
+    },
+    {
+      "id": "p6",
+      "predicted": "P1"
+    },
+    {
+      "id": "p7",
+      "predicted": "P1"
+    },
+    {
+      "id": "p8",
+      "predicted": "P1"
+    },
+    {
+      "id": "p9",
+      "predicted": "P1"
+    },
+    {
+      "id": "p10",
+      "predicted": "P1"
+    },
+    {
+      "id": "p11",
+      "predicted": "P1"
+    },
+    {
+      "id": "p12",
+      "predicted": "P1"
+    },
+    {
+      "id": "p13",
+      "predicted": "P1",
+      "source": "policy_floor"
+    },
+    {
+      "id": "x",
+      "predicted": "P3"
+    }
+  ],
+  "threshold": 0.8
+}
