@@ -38,7 +38,8 @@ built on RAG) and **SYS-06** (SOC copilot).
 ## Quick start
 
 ```bash
-cd code
+git clone https://github.com/kuldeep1976/build-it-break-it-gate-it.git
+cd build-it-break-it-gate-it/code
 python -m venv .venv && . .venv/bin/activate
 pip install pytest
 python -m pytest -q             # 82 passed
@@ -60,7 +61,7 @@ Rebuild the PDF (pandoc 3 and XeLaTeX with TikZ/tcolorbox): `make pdf`. The desi
 Written by **Kuldeep Tomar** ([LinkedIn](https://www.linkedin.com/in/kuldeep-t-5b21316)). This book was written
 with substantial help from generative AI tools under the author's direction. AI-assisted work can contain
 mistakes: verify facts, dates and legal references against primary sources before relying on them. Recommendations
-and corrections are welcome through LinkedIn or a repository issue, and will be credited.
+and corrections are welcome through LinkedIn or a [repository issue](https://github.com/kuldeep1976/build-it-break-it-gate-it/issues), and will be credited.
 
 ## Trademarks and third-party material
 

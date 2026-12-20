@@ -15,7 +15,7 @@ No other software, network access or API key is needed for the exercises. (Chapt
 ## 2. Get the code
 
 ```bash
-git clone https://github.com/<your-account>/build-it-break-it-gate-it.git
+git clone https://github.com/kuldeep1976/build-it-break-it-gate-it.git
 cd build-it-break-it-gate-it/code
 ```
 

@@ -40,6 +40,6 @@ This is a practical guide to building AI systems that you can defend in front of
 
 **What the book does not claim.** Every example runs on synthetic data (`CVE-2099-*` vulnerabilities, `AST-*` assets, fictional organisations), and almost all of them use scripted models. The *control logic* is model-independent, because it is tested against the worst-case model. The *numbers* are properties of the synthetic data: re-measure them on your own systems. Chapter 33 is the plan for doing that with a live model. Regulatory and framework references were checked against the sources named in the text in December 2026. Verify current versions before relying on them. Nothing here is legal advice.
 
-**Companion code.** Every chapter has a runnable module in `code/aidlc/` and tests in `code/tests/`. Set-up is in Appendix A.
+**Companion code.** Everything is at **https://github.com/kuldeep1976/build-it-break-it-gate-it/**: every chapter has a runnable module in `code/aidlc/`, tests in `code/tests/` and worked solutions in `code/solutions/`, and editable templates are in `templates/`. Set-up is in Appendix A; corrections and questions are welcome as issues in that repository.
 
 The book and the code are licensed under the Apache License 2.0.

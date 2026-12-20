@@ -2,11 +2,13 @@
 
 # Lab Set-up and Running the Code
 
+**Repository.** https://github.com/kuldeep1976/build-it-break-it-gate-it/ (code, worked solutions, templates and the book's source).
+
 **Requirements.** Python 3.11 or newer and Git. No network access or API key is needed, except for Chapter 4's real call and Chapter 33's live harness, which refuse to run without both.
 
 ```
-git clone <your fork of the book repository>
-cd <repository>/code
+git clone https://github.com/kuldeep1976/build-it-break-it-gate-it.git
+cd build-it-break-it-gate-it/code
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install pytest                                # scipy optional (one cross-check)
 python -m pytest -q                               # all tests should pass

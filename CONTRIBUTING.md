@@ -4,7 +4,7 @@ Corrections, suggestions and new exercises are welcome. This book was written wi
 
 ## Reporting a mistake
 
-Open an issue with the **Correction** template. Include the chapter, page or section, what is wrong, and a source if it is a factual or legal point (primary sources preferred: official documentation, regulations, standards, papers). Corrections are credited in the release notes.
+Open an [issue](https://github.com/kuldeep1976/build-it-break-it-gate-it/issues/new/choose) with the **Correction** template. Include the chapter, page or section, what is wrong, and a source if it is a factual or legal point (primary sources preferred: official documentation, regulations, standards, papers). Corrections are credited in the release notes.
 
 ## Suggesting an improvement
 
