@@ -209,3 +209,36 @@ def test_ch22():
 def test_ch23():
     r = ch23.q1_lint()
     assert r["good"] == [] and {f.split()[0] for f in r["bad"]} == {"D1", "D2", "D3", "D4", "D5", "D6"}
+
+
+# ---- chapters 24-27 ----
+from solutions import ch24, ch25, ch26, ch27
+
+
+def test_ch24():
+    assert ch24.q1_silent_failures() == {"healthy": "full", "floor_stopped_firing": "recommend_only",
+                                         "agent_stopped": "manual", "monitor_dead": "manual",
+                                         "one_finding_dropped": "manual"}
+    assert ch24.q3_only_lowers() == ["manual", "recommend_only", "manual"]
+    assert ch24.q4_canary_catch_bound(20, 20) == 0.861
+
+
+def test_ch25():
+    r = ch25.q1_trace()
+    assert set(r["prompt"]) == {"sha256", "chars"} and r["cost"] == 0.00375
+    assert "text" in ch25.q1_trace(capture=True)["prompt"]
+    assert ch25.q3_token_spike({"r1": 1200, "r2": 1100, "r3": 1300, "r4": 9000}) == ["r4"]
+
+
+def test_ch26():
+    r = ch26.run_incident()
+    assert len(r["errors"]) == 2 and r["overdue_at_2h"] == ["internal"] and r["overdue_after_notice"] == []
+    assert r["state"] == "notified"
+
+
+def test_ch27():
+    r = ch27.q1_new_mcp()
+    assert "p3.mcp_admission" in r["classified"] and r["unclassified_in_base"] == 9
+    p = ch27.q2_psi()
+    assert p["same"][1] == "stable" and p["flipped"][1] == "investigate"
+    assert "update AI register" in ch27.q4_decommission_sys02()
