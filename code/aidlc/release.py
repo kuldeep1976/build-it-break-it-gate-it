@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 12: release profile rules and release-readiness composition. Signatures say who approved; rules say what
+"""Chapter 22: release profile rules and release-readiness composition. Signatures say who approved; rules say what
 can never be approved. Readiness checks binding (same system, version, commit, tier) and evidence type, not quality."""
 from __future__ import annotations
 

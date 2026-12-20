@@ -23,4 +23,4 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern
       - run: make pdf
       - uses: actions/upload-artifact@v4
-        with: {name: practical-aidlc-pdf, path: dist/practical-aidlc.pdf}
+        with: {name: build-it-break-it-gate-it-pdf, path: dist/build-it-break-it-gate-it.pdf}

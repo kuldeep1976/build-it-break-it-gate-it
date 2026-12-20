@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 10: verify the evidence, then read the number. An eval report counts only if its attestation is valid,
+"""Chapter 19: verify the evidence, then read the number. An eval report counts only if its attestation is valid,
 from the CI evaluator role, and bound to the exact report bytes, plan, commit and an unused run id. Lab signing uses
 HMAC (stdlib); production uses asymmetric or keyless signing so the checker never holds a signing key."""
 from __future__ import annotations

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 3: a hardened LLM-as-judge. The judge returns evidence per rubric dimension and no verdict; code computes
+"""Chapter 17: a hardened LLM-as-judge. The judge returns evidence per rubric dimension and no verdict; code computes
 the verdict, code checks run first and can veto, and the judge can only make a result stricter. Malformed judge
 output, a missing canary echo, or an exception all fail closed to needs_human."""
 from __future__ import annotations

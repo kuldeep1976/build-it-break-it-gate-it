@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 19: one resolver for test references, so R13 (does the cited test exist?) and R13g (did it pass?) agree.
+"""Chapter 31: one resolver for test references, so R13 (does the cited test exist?) and R13g (did it pass?) agree.
 
 A reference is  repo:<path>::<test>  or  repo:<path>::<TestClass>::<test>
   <path>  a test file, or a directory whose test_*.py files are searched (not recursive), inside the repo root

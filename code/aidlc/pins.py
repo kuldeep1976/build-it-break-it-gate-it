@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 19: pin every input to your evidence build. A source not pinned is refused unless the operator explicitly
+"""Chapter 31: pin every input to your evidence build. A source not pinned is refused unless the operator explicitly
 trusts it on first use; a digest mismatch is always refused; a source may write only where it declares, and never
 into the files that decide what counts as evidence."""
 from __future__ import annotations

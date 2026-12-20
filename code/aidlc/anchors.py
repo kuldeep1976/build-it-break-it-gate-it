@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 18: framework anchors are claims, so lint them. Every citation must state its version, cite a subcategory
+"""Chapter 29: framework anchors are claims, so lint them. Every citation must state its version, cite a subcategory
 in a pinned registry, and have a recorded fit review; a reviewed 'mismatch' may not be cited, and an artefact whose
 anchors are all 'partial' has no primary home. (IDs and titles here are illustrative; pin your own from the source.)"""
 from __future__ import annotations

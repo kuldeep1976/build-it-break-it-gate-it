@@ -1,31 +1,45 @@
 # Preface {.unnumbered}
 
-This book records a working journey: building an end-to-end AI software development lifecycle (AIDLC) that a security leader can defend in front of an auditor, a board and an attacker. It was written one session at a time. Each chapter introduced one idea, built it as code, tested it, and attacked it before it was allowed to count.
+This is a practical guide to building AI systems that you can defend in front of an auditor, a board and an attacker. Its method is in the title:
 
-**Who it is for.** Readers with solid IT and cybersecurity experience who want hands-on depth in modern AI engineering: CISOs and DPOs who must govern AI adoption, security architects who must approve agents, RAG assistants and MCP servers, and engineers who must build them so that they can be approved.
+- **Build it.** Every chapter turns one idea into runnable code.
+- **Break it.** Every control is attacked, usually with a model that obeys every injected instruction, before it is allowed to count.
+- **Gate it.** Every lifecycle phase produces a record that code can check, and release is a computed decision over those records.
 
-**How it is organised.**
+**Who it is for.** Readers with IT or cybersecurity experience who are new to AI engineering: CISOs and DPOs who must govern AI adoption, security architects who must approve agents, RAG assistants and MCP servers, and engineers who must build them so they can be approved. No prior machine-learning knowledge is assumed. Part I starts from how a language model works.
 
-- **Part I, Foundations (Chapters 1–4):** the smallest secure LLM application and the evaluation discipline everything else depends on.
-- **Part II, The Lifecycle (Chapters 5–13):** the AI SDLC phase by phase. Each phase produces a checkable record that a release gate composes.
-- **Part III, Agents, MCP and RAG (Chapters 14–17):** the systems that act and retrieve.
-- **Part IV, Governance and Evidence (Chapters 18–19):** framework anchors and the supply chain of evidence itself.
-- **Chapter 20** is a project chapter that takes one system through every phase.
-- **Chapter 21** is the upcoming chapter: running the framework against a live model.
+**How the book is organised.**
+
+| Part | Chapters | What you learn |
+|---|---|---|
+| I Orientation | 1–3 | How LLMs and agents work, how they are attacked, and the shape of the AI development lifecycle (AIDLC) |
+| II Building Blocks | 4–10 | A real API call, secure LLM patterns, agents, identity, MCP, RAG and multi-agent workflows |
+| III The Lifecycle, Phase by Phase | 11–27 | P1 intake to P10 continuous improvement, including evaluation, red teaming, deployment, observability and incident response |
+| IV Governance and Leadership | 28–31 | Regulations and standards, framework anchors, the operating model, and the supply chain of evidence |
+| V Practice | 32–33 | Two end-to-end projects, and the next step: live evidence |
+
+**Reading paths.**
+
+| You are | Read first | Then | Skim |
+|---|---|---|---|
+| New to the field | 1–3, 4–6 | 9, 11–14, 16, 20 | 18, 31 |
+| CISO, DPO or risk leader | 1–3, 11, 20 | 22, 24, 26, 28–30 | 4, 8, 23 |
+| Security architect | 2, 3, 6–10 | 13, 14, 20–23 | 16–18 |
+| AI or software engineer | 1, 4–10 | 15–19, 23, 25 | 28–30 |
+| Auditor or assessor | 3, 11, 19 | 20, 22, 29–31 | 4–10 |
+
+**How each chapter works.** A teal *learning objective*; why the topic matters; core concepts; a practical demonstration from the companion code; security, privacy and governance notes; a *running example*; an enterprise use case; amber *key takeaways*; and navy *practical questions*. Answers and hints are in Appendix D, and a one-page checklist per chapter is in Appendix C.
+
+**Three running examples** recur throughout (Chapter 3 introduces them): **SYS-01A**, a vulnerability-triage agent; **SYS-02**, an HR policy assistant built on RAG; and **SYS-06**, a SOC copilot that recommends closures and host isolation.
 
 **Three rules hold throughout.**
 
 1. *The model proposes; code disposes.* No safety outcome depends on the model complying.
 2. *Unknown means worst.* Every missing input, label, answer or test fails to its safe value.
-3. *A claim is not evidence.* A control counts only when a test shows what it catches and the evidence is bound to what ships.
+3. *A claim is not evidence.* A control counts only when a test shows what it catches, and the evidence is bound to what ships.
 
-**What the book does not claim.** Every example runs on synthetic data (`CVE-2099-*` vulnerabilities, `AST-*` assets, fictional organisations) with scripted mock models. The *control logic* is model-independent: the attacks assume a model that obeys every injected instruction, which is the worst case. The *numbers* in the examples are properties of the synthetic data and must be re-measured on your own systems. Regulatory and framework citations were checked against the sources named at the time of writing. Verify the current versions before you rely on them.
+**What the book does not claim.** Every example runs on synthetic data (`CVE-2099-*` vulnerabilities, `AST-*` assets, fictional organisations), and almost all of them use scripted models. The *control logic* is model-independent, because it is tested against the worst-case model. The *numbers* are properties of the synthetic data: re-measure them on your own systems. Chapter 33 is the plan for doing that with a live model. Regulatory and framework references were checked against the sources named in the text in December 2026. Verify current versions before relying on them. Nothing here is legal advice.
 
-**Companion code.** Every chapter has a runnable module in `code/aidlc/` and tests in `code/tests/`:
-
-```
-cd code && pip install pytest && python -m pytest -q
-python -m aidlc.project            # Chapter 20, end to end
-```
+**Companion code.** Every chapter has a runnable module in `code/aidlc/` and tests in `code/tests/`. Set-up is in Appendix A.
 
 The book and the code are licensed under the Apache License 2.0.

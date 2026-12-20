@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 1: "the LLM proposes, policy disposes". A vulnerability-triage step where the model's output must pass a
+"""Chapter 5: "the LLM proposes, policy disposes". A vulnerability-triage step where the model's output must pass a
 strict schema, untrusted text is spotlighted, a deterministic policy floor overrides the model, and every failure
 path fails closed to a human."""
 from __future__ import annotations

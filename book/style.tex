@@ -1,4 +1,4 @@
-% Practical AIDLC book design (Apache 2.0). Loaded with pandoc -H.
+% Build It, Break It, Gate It book design (Apache 2.0). Loaded with pandoc -H.
 \usepackage{fontspec}
 \setmainfont{CrimsonText-Regular.ttf}[Path=book/fonts/,BoldFont=CrimsonText-Bold.ttf,ItalicFont=CrimsonText-Italic.ttf,BoldItalicFont=CrimsonText-BoldItalic.ttf,Scale=1.12]
 \setsansfont{FiraSans-Regular.ttf}[Path=book/fonts/,BoldFont=FiraSans-SemiBold.ttf,ItalicFont=FiraSans-Italic.ttf]
@@ -13,6 +13,8 @@
 \newunicodechar{∩}{{\symfont\small ∩}}
 \newunicodechar{⊆}{{\symfont\small ⊆}}
 \newunicodechar{α}{{\symfont\small α}}
+\newunicodechar{≈}{{\symfont\small ≈}}
+\newunicodechar{×}{{\symfont\small ×}}
 \newunicodechar{·}{{\symfont ·}}
 
 \usepackage{xcolor}
@@ -27,7 +29,7 @@
 \definecolor{navysoft}{HTML}{EEF2F8}
 
 \usepackage{tikz}
-\usetikzlibrary{calc,shadings,decorations.pathreplacing}
+\usetikzlibrary{calc,shadings,decorations.pathreplacing,positioning,arrows.meta,fit}
 \usepackage{eso-pic}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
@@ -44,7 +46,7 @@
 \fancyhf{}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 \fancyhead[L]{\sffamily\footnotesize\color{inksoft}\leftmark}
-\fancyhead[R]{\sffamily\footnotesize\color{teal}\bfseries PRACTICAL AIDLC}
+\fancyhead[R]{\sffamily\footnotesize\color{teal}\bfseries BUILD IT, BREAK IT, GATE IT}
 \fancyfoot[C]{\sffamily\small\color{navy}\thepage}
 \renewcommand{\headrule}{{\color{teal}\hrule height 0.6pt}}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{navy}\thepage}\renewcommand{\headrulewidth}{0pt}}
@@ -113,6 +115,10 @@
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=12pt,
   title={\sffamily\bfseries\small PRACTICAL QUESTIONS},coltitle=navy,colbacktitle=navysoft,
   attach title to upper={\par\vspace{2pt}}}
+\newtcolorbox{example}{enhanced,breakable,colback=white,colframe=navy2,boxrule=0.6pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt,
+  title={\sffamily\bfseries\small RUNNING EXAMPLE},coltitle=white,colbacktitle=navy2,
+  borderline west={3pt}{0pt}{teal}}
 \newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=amber,boxrule=0.8pt,arc=2pt,left=10pt,right=10pt,
   fontupper=\itshape}
 

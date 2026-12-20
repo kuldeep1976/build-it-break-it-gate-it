@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 8: Phase 3 checks that design decisions exist and agree with what ships. Scope laundering (a write tool
+"""Chapter 13: Phase 3 checks that design decisions exist and agree with what ships. Scope laundering (a write tool
 behind a ':read' scope), grants that differ from what the tools need (least privilege both ways), repo-held grants
 as an identity, and the Rule of Two computed from tools, not declared."""
 from __future__ import annotations

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 16: an MCP resource-server edge as a pure decision function. Three authorities must all agree: the user's
+"""Chapter 8: an MCP resource-server edge as a pure decision function. Three authorities must all agree: the user's
 delegation (token scopes), the agent's grant (client_id) and, downstream, a per-call credential. Only a user-scope gap
 gets a step-up challenge; an agent-grant gap is a plain 403 (consent cannot fix identity design). Handles are bound
 to the token subject. The plan handed downstream carries no token."""

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 11: threat model as code. Rules: R1 every Critical/High harm reached by a threat; R3 'mitigated' needs an
+"""Chapter 20: threat model as code. Rules: R1 every Critical/High harm reached by a threat; R3 'mitigated' needs an
 existing test; R5 no risk acceptance on a Critical harm; R6 Critical blockers; R7 independent reviewer; R8 every
 required baseline ID covered or N/A with a reason and a re-model trigger."""
 from __future__ import annotations

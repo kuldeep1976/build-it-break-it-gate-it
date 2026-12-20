@@ -1,7 +1,7 @@
 ---
-title-meta: "Practical AIDLC"
+title-meta: "Build It, Break It, Gate It: A Practical Guide to Secure AI Development"
 author-meta: "KT"
-subject: "Building Secure, Evidence-Driven AI Systems Across the Software Lifecycle"
+subject: "A Practical Guide to Secure AI Development"
 keywords: [AI SDLC, AI security, agents, MCP, RAG, threat modelling, evaluation]
 documentclass: book
 classoption: [oneside, 11pt]

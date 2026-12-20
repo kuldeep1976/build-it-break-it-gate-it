@@ -10,6 +10,12 @@ function Para(p)
     while rest[1] and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do table.remove(rest, 1) end
     return {raw("\\begin{objective}"), pandoc.Para(rest), raw("\\end{objective}")}
   end
+  if first and first.t == "Strong" and pandoc.utils.stringify(first):match("^Running example") then
+    local rest = pandoc.List()
+    for i = 2, #p.content do rest:insert(p.content[i]) end
+    while rest[1] and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do table.remove(rest, 1) end
+    return {raw("\\begin{example}"), pandoc.Para(rest), raw("\\end{example}")}
+  end
   if first and first.t == "Emph" and pandoc.utils.stringify(first):match("^This is the next chapter") then
     return {raw("\\begin{notebox}"), pandoc.Para(first.content), raw("\\end{notebox}")}
   end

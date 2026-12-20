@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 4: statistics for security gates (stdlib only). Gate on the one-sided lower confidence bound, never on
+"""Chapter 18: statistics for security gates (stdlib only). Gate on the one-sided lower confidence bound, never on
 the point estimate; size the critical slice from the threshold; compare model versions paired (exact McNemar)."""
 from __future__ import annotations
 

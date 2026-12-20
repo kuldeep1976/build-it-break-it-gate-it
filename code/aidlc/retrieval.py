@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapters 9 and 17: permission-aware retrieval floors. C-60: a missing or unknown audience label means the most
+"""Chapters 14 and 9: permission-aware retrieval floors. C-60: a missing or unknown audience label means the most
 restrictive audience. C-61: erasure = tombstone checked by every store + purge of every registered store, and
 residual() tells operations which stores still produce an erased subject. C-62: personal records, own record only.
 Citations are only valid if they were retrieved for this user."""

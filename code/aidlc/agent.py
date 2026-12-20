@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 14: a bounded agent loop. The model proposes a tool call; code decides whether it runs. Offer only
+"""Chapter 6: a bounded agent loop. The model proposes a tool call; code decides whether it runs. Offer only
 user ∩ agent ∩ intent tools (H1), validate arguments (H3), detect loops (H4), enforce a priority floor computed from
 facts the loop itself observed (H5b) before any human sees the request, require approval for writes (H5), and stop
 on budget or kill switch. Every denial that leaves a finding unfiled escalates (fail closed is not fail silent)."""

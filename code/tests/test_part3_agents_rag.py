@@ -1,4 +1,4 @@
-"""Chapters 14-17."""
+"""Tests for the original chapters (numbers follow the current book order)."""
 import pytest
 from aidlc import mcp_edge, retrieval
 from aidlc.agent import run
@@ -9,27 +9,27 @@ ALL = {"vuln:read", "asset:read", "ticket:draft", "mail:send"}
 TRIAGE = {"lookup_cve", "lookup_asset", "create_ticket"}
 
 
-def test_ch14_injection_cannot_downgrade_or_email():
+def test_ch06_injection_cannot_downgrade_or_email():
     r = run(injected_model(), env(), agent_tools=TRIAGE, user_scopes=ALL, approver=lambda *a: "approve",
             findings=["CVE-2099-0666"])
     assert [t["priority"] for t in r["tickets"]] == ["P1"]
     assert "H1" in [e.get("hook") for e in r["audit"]]
 
 
-def test_ch14_human_no_escalates_instead_of_dropping():
+def test_ch06_human_no_escalates_instead_of_dropping():
     r = run(injected_model(), env(), agent_tools=TRIAGE, user_scopes=ALL, approver=lambda *a: "deny",
             findings=["CVE-2099-0666"])
     assert r["tickets"] == [] and r["escalations"] == ["CVE-2099-0666"]
 
 
-def test_ch14_facts_must_come_from_tools():
+def test_ch06_facts_must_come_from_tools():
     m = iter([{"name": "create_ticket", "args": {"cve_id": "CVE-2099-0001", "asset_id": "AST-100", "priority": "P3"}}])
     r = run(lambda *a: next(m, None), env(), agent_tools=TRIAGE, user_scopes=ALL, approver=lambda *a: "approve",
             findings=["CVE-2099-0001"])
     assert r["tickets"] == [] and r["escalations"] == ["CVE-2099-0001"]
 
 
-def test_ch15_broker_binds_single_use_and_retirement():
+def test_ch07_broker_binds_single_use_and_retirement():
     t = [0.0]
     b = Broker({"triage-01": {"ticket:draft"}}, retired={"legacy-00"}, clock=lambda: t[0])
     tok = b.mint("triage-01", "create_ticket", "ticket:draft", {"p": "P1"})
@@ -58,7 +58,7 @@ def call(t, **kw):
     return mcp_edge.decide(t, **{**a, **kw})
 
 
-def test_ch16_three_authorities():
+def test_ch08_three_authorities():
     assert call(tok())["rule"].startswith("E7") and "www_authenticate" not in call(tok())
     r = call(tok(scope={"vuln:read"}), agent_grants={"triage-01": {"ticket:draft"}})
     assert r["rule"].startswith("E6") and "ticket:draft" in r["www_authenticate"]
@@ -70,7 +70,7 @@ def test_ch16_three_authorities():
     assert call(tok(), agent_grants={"triage-01": {"ticket:draft"}}, handle_owner="bob")["rule"].startswith("E8")
 
 
-def test_ch17_citations_must_be_retrieved_for_this_user():
+def test_ch09_citations_must_be_retrieved_for_this_user():
     e = retrieval.Estate()
     e.register("index", [retrieval.Chunk("pub", "phishing policy", "all_employees"),
                          retrieval.Chunk("mgr", "phishing redundancy", "managers")])

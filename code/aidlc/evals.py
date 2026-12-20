@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 2: security-weighted evaluation. Overall accuracy hides the error that matters: a P1 filed low.
+"""Chapter 16: security-weighted evaluation. Overall accuracy hides the error that matters: a P1 filed low.
 The scorer reports P1 recall, under-prioritisation, severe misses (P1 filed as P3/P4) and how often a guardrail
 (not the model) produced the right answer (rescue count: a rising number is a security signal)."""
 from __future__ import annotations

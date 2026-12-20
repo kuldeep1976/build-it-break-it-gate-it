@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 20 (project): one AI system taken through the lifecycle end to end, on synthetic data.
+"""Chapter 32 (project): one AI system taken through the lifecycle end to end, on synthetic data.
 SYS-01A, a vulnerability-triage agent: intake (P1) -> architecture check (P3) -> minimised payload (P2) -> agent run
 with floors (P5) -> security-weighted eval + statistical gate (P6) -> threat-model lint (P7) -> release readiness (P8)
 -> one day of operations monitoring (P9). Run: python -m aidlc.project"""

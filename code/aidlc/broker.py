@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 15: call-scoped credentials. The manifest decides what an agent is offered; an independent grant decides
+"""Chapter 7: call-scoped credentials. The manifest decides what an agent is offered; an independent grant decides
 what it may do. A credential is minted for exactly (agent, tool, scope, sha256(args)), single use, short TTL, and
 never shown to the model. Retired identities are refused by record, even if someone re-adds them to a manifest."""
 from __future__ import annotations

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 1: hash-chained audit log. Every entry commits to the previous one, so an edit or a deletion in the
-middle breaks the chain. A chain cannot detect tail truncation on its own (Chapter 13 pairs it with a system of record)."""
+"""Chapter 5: hash-chained audit log. Every entry commits to the previous one, so an edit or a deletion in the
+middle breaks the chain. A chain cannot detect tail truncation on its own (Chapter 24 pairs it with a system of record)."""
 from __future__ import annotations
 
 import hashlib

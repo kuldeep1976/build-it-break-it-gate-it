@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 13: operations monitoring. The monitor must not trust the monitored: the denominator comes from the
+"""Chapter 24: operations monitoring. The monitor must not trust the monitored: the denominator comes from the
 system of record. Silence is not health: a heartbeat on the AI, a dead-man's switch on the monitor, and two-sided
 bands so a control that stops firing alarms. Automation only degrades the mode; restoring is a human decision."""
 from __future__ import annotations

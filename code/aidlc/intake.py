@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 6: Phase 1 intake and risk tier. Tier = max(declared, capability, people impact, composition).
+"""Chapter 11: Phase 1 intake and risk tier. Tier = max(declared, capability, people impact, composition).
 Unknown answers score worst and keep the intake OPEN; capabilities found in the deployed manifest override what
 the owner typed (reconciliation only ever raises risk)."""
 from __future__ import annotations

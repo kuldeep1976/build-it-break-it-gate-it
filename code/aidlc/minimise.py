@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Chapter 7: Phase 2 runtime minimisation. Derive, don't drop: replace a confidential identifier with a derived
+"""Chapter 12: Phase 2 runtime minimisation. Derive, don't drop: replace a confidential identifier with a derived
 label from a local register (unregistered = the riskiest label), then run a tripwire over the final payload.
 Anything suspicious fails closed: nothing leaves, a human gets the finding."""
 from __future__ import annotations
